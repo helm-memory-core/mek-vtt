@@ -1,6 +1,6 @@
 /** Title screen, banners and backdrops. An art pack can replace any picture by calling game.battletech.useArt() during init. */
 import { ID } from "./documents/field.mjs";
-const own = n => `systems/${ID}/assets/art/${n}.webp`;
+const own = n => `systems/${ID}/assets/scenes/${n}.webp`;
 const PACKS = ["mechs", "vehicles", "infantry", "protomechs", "aerospace", "mech-weapons", "personal-weapons", "skills"];
 export const ART = {
   /** One is picked at random each time the world loads. */
@@ -12,7 +12,7 @@ export const ART = {
 };
 /** Swap in other pictures. Anything left out keeps its current one. */
 export function useArt({ splash, packs, sheets, ...rest } = {}) { document.documentElement.style.setProperty("--bt-pack-y", "32%"); if (splash?.length) ART.splash = [...splash]; Object.assign(ART.packs, packs); Object.assign(ART.sheets, sheets); for (const k of ["console", "wizard", "pause"]) if (rest[k]) ART[k] = rest[k]; applyArt(); }
-const route = p => /^(https?:|data:|\/)/.test(p) ? p : foundry.utils.getRoute?.(p) ?? `/${p}`;
+const route = p => /^(https?:|data:|\/)/.test(p) ? p : `${foundry.utils.getRoute?.(p) ?? `/${p}`}${p.startsWith(`systems/${ID}/`) && game.system?.version ? `?v=${game.system.version}` : ""}`;
 /** Publish the pictures to the stylesheet as variables. */
 export function applyArt() { const s = document.documentElement.style, set = (k, p) => s.setProperty(`--bt-art-${k}`, `url("${route(p).replace(/["\\\n]/g, encodeURIComponent)}")`); for (const [k, p] of Object.entries(ART.sheets)) set(k, p); for (const k of ["console", "wizard", "pause"]) set(k, ART[k]); }
 

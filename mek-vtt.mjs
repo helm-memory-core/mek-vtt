@@ -1,7 +1,7 @@
 /** Mek VTT: BattleTech rules and MechWarrior, 2nd Edition characters for Foundry VTT. */
 import * as models from "./module/data/models.mjs";
 import { UnitSheet } from "./module/apps/unit-sheet.mjs"; import { UnitPlanner } from "./module/apps/unit-planner.mjs"; import { FlightPlanner, AirAttackApp } from "./module/apps/flight.mjs";
-import { ID, tokenRotation, loadActor, mechTokens, UNIT_TYPES } from "./module/documents/field.mjs";
+import { ID, tokenArt, tokenRotation, loadActor, mechTokens, UNIT_TYPES } from "./module/documents/field.mjs";
 import { BTCombat, currentBattle, startBattle, advance } from "./module/documents/battle.mjs";
 import { drawTerrain, drawToken, refreshTokens, stopPicking, clearPlan, createMapsheet } from "./module/documents/overlay.mjs";
 import { BattleConsole, TerrainPainter, newMapsheetDialog, decorateTracker } from "./module/apps/console.mjs";
@@ -10,9 +10,12 @@ import { CharacterWizard } from "./module/apps/wizard.mjs";
 import { importDialog, importMTF, importBLK, unitImage } from "./module/apps/import.mjs";
 import { boardDialog, importBoards, applyBoard } from "./module/apps/board-import.mjs";
 import { MovementPlanner } from "./module/apps/planner.mjs"; import { WeaponAttackApp, PhysicalAttackApp } from "./module/apps/weapons.mjs";
-import { onPreMove, onControl, centre } from "./module/apps/drag.mjs"; import { ART, useArt, applyArt, dressCompendiums, dressPause, showSplash, splashReady } from "./module/art.mjs"; import { play, SPEEDS, quietPopups } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
+import { onPreMove, onControl, onRotate, centre } from "./module/apps/drag.mjs"; import { ART, useArt, applyArt, dressCompendiums, dressPause, showSplash, splashReady } from "./module/art.mjs"; import { play, SPEEDS, quietPopups } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
 
+/** Browsers and proxies can hold on to an old stylesheet after an update. Asking for it by version always brings the matching one. */
+function freshStyles() { const s = document.createElement("style"), p = `systems/${ID}/styles/mek-vtt.css`; s.textContent = `@import url("${foundry.utils.getRoute?.(p) ?? `/${p}`}?v=${game.system?.version ?? ""}") layer(system);`; document.head.append(s); }
 Hooks.once("init", () => {
+  freshStyles();
   CONFIG.Actor.dataModels = { mechwarrior: models.MechWarriorData, mech: models.MechData, vehicle: models.VehicleData, infantry: models.InfantryData, protomech: models.ProtoData, aero: models.AeroData };
   CONFIG.Item.dataModels = { skill: models.SkillData, advantage: models.AdvantageData, personalWeapon: models.PersonalWeaponData, gear: models.GearData, mechWeapon: models.MechWeaponData, ammo: models.AmmoData, mechEquipment: models.MechEquipmentData };
   CONFIG.Actor.trackableAttributes = { mechwarrior: { bar: [], value: ["wounds.lethal", "edge.value"] }, mech: { bar: ["armorBar", "structureBar", "heatBar"], value: ["heat.value"] }, ...Object.fromEntries(["vehicle", "infantry", "protomech", "aero"].map(k => [k, { bar: ["armorBar", "structureBar"], value: [] }])) };
@@ -34,15 +37,15 @@ Hooks.once("setup", () => { applyArt(); showSplash(); const n = CONFIG.Actor.doc
 
 /** New actors start with usable tokens and art. */
 Hooks.on("preCreateActor", (actor, data) => {
-  const src = {}; if (UNIT_TYPES.includes(actor.type)) { const img = unitImage(actor.type, actor.system); if (!data.img) { src.img = img; } foundry.utils.mergeObject(src, { prototypeToken: { texture: { src: data.prototypeToken?.texture?.src ?? data.img ?? img }, displayName: CONST.TOKEN_DISPLAY_MODES.HOVER, displayBars: CONST.TOKEN_DISPLAY_MODES.HOVER, bar1: { attribute: "armorBar" }, bar2: { attribute: "structureBar" }, disposition: data.prototypeToken?.disposition ?? CONST.TOKEN_DISPOSITIONS.HOSTILE, sight: { enabled: false } } }); }
+  const src = {}; if (UNIT_TYPES.includes(actor.type)) { const img = unitImage(actor.type, actor.system); if (!data.img) { src.img = img; } foundry.utils.mergeObject(src, { prototypeToken: { texture: { src: tokenArt(data.prototypeToken?.texture?.src ?? data.img ?? img) }, displayName: CONST.TOKEN_DISPLAY_MODES.HOVER, displayBars: CONST.TOKEN_DISPLAY_MODES.HOVER, bar1: { attribute: "armorBar" }, bar2: { attribute: "structureBar" }, disposition: data.prototypeToken?.disposition ?? CONST.TOKEN_DISPOSITIONS.HOSTILE, sight: { enabled: false } } }); }
   else if (actor.type === "mechwarrior") foundry.utils.mergeObject(src, { prototypeToken: { actorLink: true, disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY, bar1: { attribute: null } } });
   if (Object.keys(src).length) actor.updateSource(src);
 });
-Hooks.on("preCreateToken", doc => { if (UNIT_TYPES.includes(doc.actor?.type) && doc.actor.type !== "infantry") doc.updateSource({ rotation: tokenRotation(doc.actor.system.facing) }); });
+Hooks.on("preCreateToken", doc => { if (UNIT_TYPES.includes(doc.actor?.type) && doc.actor.type !== "infantry") doc.updateSource({ rotation: tokenRotation(doc.actor.system.facing) }); if (UNIT_TYPES.includes(doc.actor?.type) && tokenArt(doc.texture?.src) !== doc.texture?.src) doc.updateSource({ "texture.src": tokenArt(doc.texture.src) }); });
 
 const renderTracker = foundry.utils.debounce(() => ui.combat?.render(), 150);
 const mechDoc = a => UNIT_TYPES.includes(a?.type);
-Hooks.on("preMoveToken", onPreMove); Hooks.on("controlToken", onControl);
+Hooks.on("preMoveToken", onPreMove); Hooks.on("preUpdateToken", onRotate); Hooks.on("controlToken", onControl);
 Hooks.on("canvasReady", () => { if (game.user === game.users.activeGM) for (const t of mechTokens()) centre(t); });
 Hooks.on("createToken", doc => { if (game.user === game.users.activeGM && doc.parent?.id === canvas.scene?.id) centre(doc); });
 Hooks.on("canvasReady", () => { drawTerrain(); refreshTokens(); BattleConsole.refresh(); });

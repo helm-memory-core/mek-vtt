@@ -36,7 +36,7 @@ async function run(fx, pace) {
   finally { bar.el.remove(); for (const b of boxes.values()) b.linger(skipped ? 0 : 3500 * pace); }
 }
 /** Everything here lives in one fixed layer over the map. It takes no space, so it can never push Foundry's own panels around. */
-function stage() { let el = document.getElementById("bt-fx-stage"); if (!el) { el = document.createElement("div"); el.id = "bt-fx-stage"; document.body.append(el); } return el; }
+function stage() { let el = document.getElementById("bt-fx-stage"); if (!el) { el = document.createElement("div"); el.id = "bt-fx-stage"; Object.assign(el.style, { position: "fixed", inset: "0", overflow: "hidden", pointerEvents: "none", zIndex: "90" }); document.body.append(el); } return el; }
 function banner(fx) {
   document.getElementById("bt-fx")?.remove(); const el = document.createElement("div"); el.id = "bt-fx"; el.setAttribute("role", "status");
   const title = document.createElement("b"), what = document.createElement("span"), n = document.createElement("small"), b = document.createElement("button"); title.textContent = fx.title; b.type = "button"; b.textContent = "Skip"; b.addEventListener("click", skipAll); el.append(title, what, n, b); stage().append(el);
@@ -46,7 +46,7 @@ function banner(fx) {
 /** Floating result boxes, one per unit. Each stays beside its unit while the map pans and zooms. */
 const boxes = new Map(); let ticking = false;
 class Box {
-  constructor(id) { this.id = id; this.total = 0; this.el = document.createElement("div"); this.el.className = "bt-float"; stage().append(this.el); boxes.set(id, this); if (!ticking) { ticking = true; requestAnimationFrame(follow); } }
+  constructor(id) { this.id = id; this.total = 0; this.el = document.createElement("div"); this.el.className = "bt-float"; Object.assign(this.el.style, { position: "absolute", left: "0", top: "0", width: "max-content", maxWidth: "290px", background: "#12181cf2", color: "#e3e7e4" }); stage().append(this.el); boxes.set(id, this); if (!ticking) { ticking = true; requestAnimationFrame(follow); } }
   /** Start a new result. What came before shrinks to a running total. */
   begin(head) { clearTimeout(this.timer); this.el.classList.remove("going"); this.el.replaceChildren(); const h = document.createElement("h5"); h.textContent = head; this.el.append(h); this.list = document.createElement("ul"); this.el.append(this.list); if (this.total) this.sum(); }
   add(str, cls) { const li = document.createElement("li"); li.className = `f-${cls}`; li.textContent = str; this.list.append(li); const d = /^(\d+) damage/.exec(str); if (d) { this.total += Number(d[1]); this.sum(); } this.place(); }

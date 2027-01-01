@@ -55,6 +55,9 @@ export async function moveToken(doc, hexes, facing) {
   if (facing !== undefined && facing !== null) await doc.update({ rotation: tokenRotation(facing) });
   if (pts.length) for (const r of riderTokens(doc)) if (r.isOwner !== false) await r.move([topLeftFor(r, hexes.at(-1))], opts);
 }
+/** The bundled unit pictures as fixed-size images. SVG files without a size are drawn small and off center on the canvas in some browsers. */
+const TOKEN = new RegExp(`^systems/${ID}/assets/((?:mech|vehicle|fighter)-[a-z]+|protomech|infantry|battle-armor)\\.svg$`);
+export const tokenArt = src => typeof src === "string" ? src.replace(TOKEN, `systems/${ID}/assets/tokens/$1.webp`) : src;
 export const tokenRotation = facing => (facing * 60 + (game.settings.get(ID, "artFacesDown") ? 180 : 0)) % 360;
 
 /* ------------------------------- Rules-engine mechs ------------------------------- */

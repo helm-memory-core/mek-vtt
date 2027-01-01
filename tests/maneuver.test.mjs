@@ -11,3 +11,6 @@ test("going backward keeps facing, costs the same, and never becomes a run", () 
 test("turning costs 1 MP a hexside by the shorter way", () => {
   assert.deepEqual(turnsTo(0, 5), { n: 1, dir: -1 }); assert.deepEqual(turnsTo(5, 1), { n: 2, dir: 1 }); assert.deepEqual(compass(0, 2).map(x => x.disabled), [false, false, false, true, false, false]); assert.equal(compass(0, 0, { free: true }).some(x => x.disabled), false); assert.deepEqual(pips(2, 3, 3).map(p => [p.used, p.run]), [[true, false], [true, false], [true, true]]); assert.equal(toward(N(0), N(3)), 0);
 });
+test("bundled SVG unit pictures have a fixed size and a matching token image", () => {
+  const A = new URL("../assets/", import.meta.url); for (const f of fs.readdirSync(A).filter(x => /^(mech-|vehicle-|fighter-|protomech|infantry|battle-armor).*svg$/.test(x))) { assert.match(fs.readFileSync(new URL(f, A), "utf8").slice(0, 120), /width="400" height="400"/, f); assert.ok(fs.existsSync(new URL(`tokens/${f.replace("svg", "webp")}`, A)), f); }
+});

@@ -33,7 +33,8 @@ export class BTCombat extends foundry.documents.Combat {
   async rollNPC(o) { return this.isUnitCombat ? this.#drive() : super.rollNPC(o); }
   async nextTurn() { return this.isUnitCombat ? this.#drive() : super.nextTurn(); }
   async nextRound() { return this.isUnitCombat ? this.#drive() : super.nextRound(); }
-  setState(o) { return this.setFlag(ID, "state", { ...this.bt, ...o }); }
+  /** Foundry's own round counter follows the battle turn. */
+  async setState(o) { const s = { ...this.bt, ...o }; await this.setFlag(ID, "state", s); if (this.started && s.turn && this.round !== s.turn) await this.update({ round: s.turn }); }
 }
 export const currentBattle = () => game.combats.find(c => c.isMechBattle && (c.scene?.id === canvas.scene?.id || !c.scene)) ?? null;
 /** Units still in the fight on this scene. */
