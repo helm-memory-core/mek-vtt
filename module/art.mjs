@@ -11,7 +11,7 @@ export const ART = {
   console: own("console"), wizard: own("wizard"), pause: own("splash-ember")
 };
 /** Swap in other pictures. Anything left out keeps its current one. */
-export function useArt({ splash, packs, sheets, ...rest } = {}) { if (splash?.length) ART.splash = [...splash]; Object.assign(ART.packs, packs); Object.assign(ART.sheets, sheets); for (const k of ["console", "wizard", "pause"]) if (rest[k]) ART[k] = rest[k]; applyArt(); }
+export function useArt({ splash, packs, sheets, ...rest } = {}) { document.documentElement.style.setProperty("--bt-pack-y", "32%"); if (splash?.length) ART.splash = [...splash]; Object.assign(ART.packs, packs); Object.assign(ART.sheets, sheets); for (const k of ["console", "wizard", "pause"]) if (rest[k]) ART[k] = rest[k]; applyArt(); }
 const route = p => /^(https?:|data:|\/)/.test(p) ? p : foundry.utils.getRoute?.(p) ?? `/${p}`;
 /** Publish the pictures to the stylesheet as variables. */
 export function applyArt() { const s = document.documentElement.style, set = (k, p) => s.setProperty(`--bt-art-${k}`, `url("${route(p).replace(/["\\\n]/g, encodeURIComponent)}")`); for (const [k, p] of Object.entries(ART.sheets)) set(k, p); for (const k of ["console", "wizard", "pause"]) set(k, ART[k]); }
