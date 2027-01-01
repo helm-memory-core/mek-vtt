@@ -1,4 +1,5 @@
 /** Movement planner: pick a mode, click hexes, see the MP cost and rolls before committing (CR 42-53). */
+import { wrongPhase } from "../documents/battle.mjs";
 import { ID, load, getMap, moveToken, tokenAt, tokenHex, postLog, dice, sideOf, hexLabel } from "../documents/field.mjs";
 import { drawPlan, clearPlan, pickHexes, stopPicking } from "../documents/overlay.mjs";
 import * as V from "../rules/movement.mjs";
@@ -19,7 +20,7 @@ export class MovementPlanner extends HandlebarsApplicationMixin(ApplicationV2) {
   static #open = null;
   /** Other kinds of unit register their own planner here. */
   static others = {};
-  static async open(doc) {
+  static async open(doc) { const late = wrongPhase("movement", "air"); if (late) return ui.notifications.warn(late);
     const other = this.others[doc?.actor?.type]; if (other) { await this.#open?.close(); return this.#open = await other.open(doc); }
     if (!doc?.actor?.isOwner) return ui.notifications.warn("You do not control that 'Mech."); await this.#open?.close(); const a = new this(); a.doc = doc; this.#open = a; a.reload(); return a.render(true);
   }

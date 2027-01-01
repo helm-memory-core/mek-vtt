@@ -30,6 +30,12 @@ To install by hand, clone this repository into `Data/systems/mek-vtt` and restar
 
 Players need Owner permission on a unit to give it orders. The gamemaster advances phases.
 
+## Running the battle
+
+The Battle console and Foundry's own combat tracker drive the same battle. In the tracker, the button under the header names the next step: *Roll initiative*, *Resolve ranged attacks* and so on. Foundry's roll and next-turn buttons do the same thing. An encounter you created in the tracker becomes a battle the first time you press one. If attacks are already declared, it resolves them at once.
+
+**Results on the map.** When a phase resolves, every player sees each attack play out: a line from attacker to target, the number needed, the roll, then damage, criticals and falls beside the unit that takes them. Press *Skip* to jump to the end. Each player can change the speed or turn it off in *Configure Settings > Show results on the map*. The full log is always in chat.
+
 ## Vehicles, infantry, ProtoMechs and fighters
 
 **Vehicles.** Choose Cruise or Flank and click a hex. A VTOL has to climb before it can move, and *Climb* and *Descend* cost MP. WiGE vehicles have *Take off*. Set the turret facing in the fire window. Motive damage, stunned crews, jammed turrets and driving rolls are applied for you. To ram, wait until the target has moved, move next to it and use *Ram*.

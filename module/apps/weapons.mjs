@@ -7,7 +7,7 @@ import { chance2d6 } from "../rules/dice.mjs";
 import { weaponStatus, canFlipArms, movement } from "../rules/mech.mjs";
 import { heatForecast } from "../rules/heat.mjs";
 import { firingArc, distance } from "../rules/hex.mjs";
-import { lineOfSight } from "../rules/terrain.mjs"; import * as U from "../rules/units.mjs"; import * as AIR from "../rules/aero.mjs"; 
+import { lineOfSight } from "../rules/terrain.mjs"; import { wrongPhase, currentBattle } from "../documents/battle.mjs"; import * as U from "../rules/units.mjs"; import * as AIR from "../rules/aero.mjs"; 
 import { LOCATION_NAMES, LOCATIONS, HEAT_SHUTDOWN, HEAT_AMMO, HEAT_FIRE, HEAT_MP, heatStep } from "../rules/tables.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const pct = tn => Math.round(chance2d6(tn) * 100);
@@ -19,7 +19,7 @@ export class WeaponAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
   };
   static PARTS = { main: { template: `systems/${ID}/templates/weapons.hbs`, scrollable: [".bt-scroll"] } };
   static async open(doc) {
-    if (!doc?.actor?.isOwner) return ui.notifications.warn("You do not control that unit."); const s = doc.actor.system; if (doc.actor.type === "aero" && s.flight.attack) return this.airAttack(doc);
+    if (!doc?.actor?.isOwner) return ui.notifications.warn("You do not control that unit."); const late = wrongPhase("weapon"); if (late) return ui.notifications.warn(late); const s = doc.actor.system; if (doc.actor.type === "aero" && s.flight.attack) return this.airAttack(doc);
     if (s.status.destroyed || s.status.shutdown || s.warrior.unconscious) return ui.notifications.warn("That unit cannot act."); const a = new this(); a.doc = doc; a.rows = {}; a.map = getMap(); a.m = load(doc, a.map);
     if (a.m.sys.turn.declared.length) return ui.notifications.warn("Attacks are already declared. Withdraw them first from the battle console.");
     a.enemies = mechTokens().filter(t => t.id !== doc.id && !t.actor.system.status.destroyed && sideOf(t) !== sideOf(doc)).map(t => load(t, a.map)).sort((x, y) => distance(a.m.hex, x.hex) - distance(a.m.hex, y.hex));
@@ -78,7 +78,7 @@ export class WeaponAttackApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!list.length) return ui.notifications.warn("Tick at least one weapon that can fire, or hold fire.");
     if (forward && firingArc(m.hex, m.facing, this.foe(this.primary).hex, m.sys.turn.twist) !== "forward" && new Set(list.map(d => d.target)).size > 1) return ui.notifications.warn("With several targets, the primary target must be one in the forward arc.");
     m.sys.turn.declared = list; m.sys.turn.fired = [...new Set(list.map(d => d.loc))]; m.sys.turn.actedWeapon = true; await save(m);
-    await postLog(`${m.name}: fire declared`, [{ lines: list.map(d => ({ text: `${d.name}${d.shots > 1 ? ` ×${d.shots}` : ""} at ${d.targetName}, ${d.tn}+${d.indirect ? " (indirect)" : ""}` })) }]); return this.close();
+    await postLog(`${m.name}: fire declared`, [{ lines: list.map(d => ({ text: `${d.name}${d.shots > 1 ? ` ×${d.shots}` : ""} at ${d.targetName}, ${d.tn}+${d.indirect ? " (indirect)" : ""}` })) }]); if (!currentBattle()) ui.notifications.info("Attack declared. Press the button in the combat tracker or Battle console to start the battle and resolve it."); return this.close();
   }
   /** Take a declaration back and return its ammunition. */
   static async withdraw(doc) {
@@ -91,7 +91,7 @@ export class PhysicalAttackApp extends HandlebarsApplicationMixin(ApplicationV2)
   static DEFAULT_OPTIONS = { id: "bt-physical", tag: "form", classes: ["btmw", "bt-tool"], position: { width: 520, height: "auto" }, window: { title: "Physical attack", icon: "fa-solid fa-hand-fist" }, actions: { pick: PhysicalAttackApp.#pick, declare: PhysicalAttackApp.#declare, hold: PhysicalAttackApp.#hold, twist: PhysicalAttackApp.#twist } };
   static PARTS = { main: { template: `systems/${ID}/templates/physical.hbs` } };
   static async open(doc) {
-    if (!doc?.actor?.isOwner) return ui.notifications.warn("You do not control that unit."); const a = new this(); a.doc = doc; a.map = getMap(); a.m = load(doc, a.map); a.twistLocked = !!(a.m.sys.turn.twist || a.m.sys.turn.flip); a.chosen = new Set();
+    if (!doc?.actor?.isOwner) return ui.notifications.warn("You do not control that unit."); const late = wrongPhase("physical"); if (late) return ui.notifications.warn(late); const a = new this(); a.doc = doc; a.map = getMap(); a.m = load(doc, a.map); a.twistLocked = !!(a.m.sys.turn.twist || a.m.sys.turn.flip); a.chosen = new Set();
     if (a.m.sys.turn.charge || a.m.sys.turn.dfa) return ui.notifications.info("This 'Mech has already committed to a charge or death from above.");
     a.enemies = mechTokens().filter(t => !t.actor.system.status.destroyed && sideOf(t) !== sideOf(doc)).map(t => load(t, a.map)).filter(e => e.kind !== "aero" && distance(e.hex, a.m.hex) <= 1 && (!U.aboard(e) || e.sys.status.swarming === a.m.id)); if (!a.enemies.length) return ui.notifications.warn("No enemy is within reach."); return a.render(true);
   }
@@ -107,7 +107,7 @@ export class PhysicalAttackApp extends HandlebarsApplicationMixin(ApplicationV2)
   static async #hold() { const m = load(this.doc, this.map); m.sys.turn.actedPhysical = true; await save(m); return this.close(); }
   static async #declare() {
     const list = this.options2().filter(o => o.on).map(o => ({ type: o.type, limb: o.limb, kind: o.kind, tn: o.a.tn, zone: o.a.zone, table: o.a.table, cover: o.a.cover ?? null, target: o.T.id, targetName: o.T.name })); if (!list.length) return; const m = load(this.doc, this.map);
-    m.sys.turn.twist = this.m.sys.turn.twist; m.sys.turn.physical = list; m.sys.turn.actedPhysical = true; await save(m); await postLog(`${m.name}: physical attack declared`, [{ lines: list.map(d => ({ text: `${(d.kind ? MELEE[d.kind] : OTHER[d.type] ?? PHYSICAL[d.type]).label}${d.limb ? ` (${d.limb})` : ""} at ${d.targetName}, ${d.tn}+` })) }]); return this.close();
+    m.sys.turn.twist = this.m.sys.turn.twist; m.sys.turn.physical = list; m.sys.turn.actedPhysical = true; await save(m); await postLog(`${m.name}: physical attack declared`, [{ lines: list.map(d => ({ text: `${(d.kind ? MELEE[d.kind] : OTHER[d.type] ?? PHYSICAL[d.type]).label}${d.limb ? ` (${d.limb})` : ""} at ${d.targetName}, ${d.tn}+` })) }]); if (!currentBattle()) ui.notifications.info("Attack declared. Press the button in the combat tracker or Battle console to start the battle and resolve it."); return this.close();
   }
 }
 export { movement };

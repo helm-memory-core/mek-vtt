@@ -57,6 +57,8 @@ export function drawToken(token) {
   }
   token.addChild(box);
 }
+/** Middle of a token on the map. */
+export const centerOfToken = doc => doc.getCenterPoint?.() ?? doc.object.center;
 export const refreshTokens = () => { for (const t of canvas.tokens?.placeables ?? []) drawToken(t); };
 
 /** Replace the planning overlay. fills: [{hex,color,alpha,label}], arrows: [{hex,facing,color}], line: [hex...] */

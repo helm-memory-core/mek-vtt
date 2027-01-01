@@ -2,7 +2,7 @@
   "id": "mek-vtt",
   "title": "Mek VTT",
   "description": "Unofficial, fan-made, non-commercial system for hex-grid battles with BattleTech rules and characters from MechWarrior, 2nd Edition.",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "compatibility": { "minimum": "13", "verified": "14" },
   "authors": [{ "name": "helm-memory-core" }],
   "license": "LICENSE",

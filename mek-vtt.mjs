@@ -4,13 +4,13 @@ import { UnitSheet } from "./module/apps/unit-sheet.mjs"; import { UnitPlanner }
 import { ID, tokenRotation, loadActor, mechTokens, UNIT_TYPES } from "./module/documents/field.mjs";
 import { BTCombat, currentBattle, startBattle, advance } from "./module/documents/battle.mjs";
 import { drawTerrain, drawToken, refreshTokens, stopPicking, clearPlan, createMapsheet } from "./module/documents/overlay.mjs";
-import { BattleConsole, TerrainPainter, newMapsheetDialog } from "./module/apps/console.mjs";
+import { BattleConsole, TerrainPainter, newMapsheetDialog, decorateTracker } from "./module/apps/console.mjs";
 import { MechWarriorSheet, MechSheet, BTItemSheet, applyPersonalDamage } from "./module/apps/sheets.mjs";
 import { CharacterWizard } from "./module/apps/wizard.mjs";
 import { importDialog, importMTF, importBLK, unitImage } from "./module/apps/import.mjs";
 import { boardDialog, importBoards, applyBoard } from "./module/apps/board-import.mjs";
 import { MovementPlanner } from "./module/apps/planner.mjs"; import { WeaponAttackApp, PhysicalAttackApp } from "./module/apps/weapons.mjs";
-import * as rules from "./module/rules/index.mjs";
+import { play, SPEEDS } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
 
 Hooks.once("init", () => {
   CONFIG.Actor.dataModels = { mechwarrior: models.MechWarriorData, mech: models.MechData, vehicle: models.VehicleData, infantry: models.InfantryData, protomech: models.ProtoData, aero: models.AeroData };
@@ -23,6 +23,7 @@ Hooks.once("init", () => {
   reg("initiativeDie", { name: "Initiative Die (optional rule)", hint: "The side that lost initiative adds +1 for each turn in a row it has lost, up to +6 (Core Rulebook p. 39).", type: Boolean, default: false });
   reg("artFacesDown", { name: "'Mech token art faces down", hint: "Turn on if your token images point toward the bottom edge. The bundled tokens point up.", type: Boolean, default: false });
   reg("showTerrain", { name: "Tint terrain over map art", hint: "When a scene uses your own map image, still tint hexes that have terrain set.", type: Boolean, default: true, onChange: () => drawTerrain() });
+  reg("attackDisplay", { name: "Show results on the map", hint: "Plays each attack, roll and damage result beside the unit it affects. Each player chooses their own speed. The next phase waits for the gamemaster's screen.", scope: "client", type: String, choices: SPEEDS, default: "normal" });
   game.battletech = { rules, BattleConsole, TerrainPainter, CharacterWizard, MovementPlanner, WeaponAttackApp, PhysicalAttackApp, UnitPlanner, FlightPlanner, AirAttackApp, importDialog, importMTF, importBLK, boardDialog, importBoards, applyBoard, createMapsheet, currentBattle, startBattle, advance, load: loadActor };
 });
 Hooks.once("setup", () => { const n = CONFIG.Actor.documentClass; n.prototype.getRollData ??= function () { return this.system; }; });
@@ -41,7 +42,7 @@ Hooks.on("canvasTearDown", () => { stopPicking(); clearPlan(); });
 Hooks.on("updateScene", (s, ch) => { if (s.id === canvas.scene?.id && ch.flags?.[ID]) drawTerrain(); });
 Hooks.on("refreshToken", t => drawToken(t));
 Hooks.on("updateActor", (a, ch) => {
-  if (!mechDoc(a)) return; for (const t of a.getActiveTokens()) drawToken(t); BattleConsole.refresh();
+  if (!mechDoc(a)) return; for (const t of a.getActiveTokens()) drawToken(t); BattleConsole.refresh(); if (ch.system?.turn?.declared && game.combats?.viewed) ui.combat?.render();
   // Keep the picture pointing the way the 'Mech faces when the sheet changes it.
   if (ch.system?.facing !== undefined && a.type !== "infantry" && game.user === game.users.activeGM) for (const t of a.getActiveTokens(false, true)) { const r = tokenRotation(a.system.facing); if (t.rotation !== r) t.update({ rotation: r }); }
 });
@@ -52,6 +53,8 @@ Hooks.on("getSceneControlButtons", controls => {
   const add = (name, title, icon, fn, gm = false) => { t[name] = { name, title, icon, order: order++, button: true, visible: !gm || game.user.isGM, onChange: fn }; };
   add("btConsole", "Battle console", "fa-solid fa-robot", () => BattleConsole.open()); add("btTerrain", "Terrain painter", "fa-solid fa-mountain", () => TerrainPainter.open(), true); add("btMapsheet", "New mapsheet", "fa-solid fa-map", () => newMapsheetDialog(), true); add("btBoard", "Import MegaMek map", "fa-solid fa-file-import", () => boardDialog(), true);
 });
+Hooks.on("createChatMessage", m => { const fx = m.getFlag(ID, "fx"); if (fx) play(fx); });
+Hooks.on("renderCombatTracker", decorateTracker);
 Hooks.on("renderActorDirectory", (_app, html) => {
   const el = html instanceof HTMLElement ? html : html[0], head = el.querySelector(".directory-header .header-actions, .header-actions"); if (!head || el.querySelector(".bt-dir")) return;
   const row = document.createElement("div"); row.className = "bt-dir header-actions action-buttons flexrow"; const btn = (label, icon, fn) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<i class="${icon}"></i> ${label}`; b.addEventListener("click", fn); row.append(b); };

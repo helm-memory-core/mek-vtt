@@ -1,12 +1,19 @@
 /** Battle console: phase, whose turn, every unit's state, and the buttons each player needs. */
-import { ID, sideOf, SIDE_NAMES, load, isHexScene, writeTerrain, readTerrain, toRelative } from "../documents/field.mjs";
-import { currentBattle, activation, advance, units, eligible, PHASES, PHASE_NAMES, startBattle } from "../documents/battle.mjs";
+import { ID, sideOf, SIDE_NAMES, load, isHexScene, writeTerrain, readTerrain, toRelative, mechTokens } from "../documents/field.mjs";
+import { currentBattle, activation, advance, units, eligible, PHASES, PHASE_NAMES, startBattle, drive } from "../documents/battle.mjs";
 import { MovementPlanner } from "./planner.mjs"; import { WeaponAttackApp, PhysicalAttackApp } from "./weapons.mjs";
 import { movement } from "../rules/mech.mjs"; import * as U from "../rules/units.mjs"; import { UnitPlanner } from "./unit-planner.mjs"; import { weightClass } from "../rules/tables.mjs"; import { key } from "../rules/hex.mjs";
 import { drawTerrain, pickHexes, stopPicking, createMapsheet, randomTerrain } from "../documents/overlay.mjs";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const NEXT = { initiative: "Roll initiative", movement: "End movement phase", air: "End air movement", weapon: "Resolve ranged attacks", physical: "Resolve physical attacks", heat: "Resolve heat", end: "End turn" };
 
+/** Phase, next step and a console button inside Foundry's own combat tracker. */
+export function decorateTracker(app, el) {
+  el = el instanceof HTMLElement ? el : el?.[0]; if (!el) return; el.querySelectorAll(".bt-track").forEach(x => x.remove()); const c = app.viewed ?? game.combats?.viewed, on = !!c?.isUnitCombat; el.classList.toggle("bt-battle", on); if (!on) return;
+  const st = c.bt, row = document.createElement("div"); row.className = "bt-track"; const p = document.createElement("p"), b = document.createElement("button"), o = document.createElement("button"); p.textContent = c.isMechBattle ? `Turn ${st.turn}: ${PHASE_NAMES[st.phase]}` : "Battle not started"; row.append(p);
+  const waiting = c.isMechBattle ? 0 : mechTokens().filter(t => t.actor.system.turn.declared.length).length; b.type = o.type = "button"; b.className = "bt-go"; b.textContent = c.isMechBattle ? NEXT[st.phase] : waiting ? "Resolve declared attacks" : "Start battle and roll initiative"; b.addEventListener("click", async () => { b.disabled = true; try { await drive(c); } finally { b.disabled = false; } }); if (game.user.isGM) row.append(b);
+  o.textContent = "Open battle console"; o.addEventListener("click", () => BattleConsole.open()); row.append(o); const head = el.querySelector(".combat-tracker-header"); if (head) head.after(row); else el.prepend(row);
+}
 export class BattleConsole extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = { id: "bt-console", classes: ["btmw", "bt-tool"], position: { width: 420, height: "auto" }, window: { title: "Battle console", icon: "fa-solid fa-robot", resizable: true }, actions: { next: BattleConsole.#next, act: BattleConsole.#act, sheet: BattleConsole.#sheet, focus: BattleConsole.#focus, withdraw: BattleConsole.#withdraw, dismount: BattleConsole.#dismount, end: BattleConsole.#end } };
   static PARTS = { main: { template: `systems/${ID}/templates/console.hbs`, scrollable: [".bt-units"] } };
@@ -21,7 +28,7 @@ export class BattleConsole extends HandlebarsApplicationMixin(ApplicationV2) {
     });
     return { gm, turn: st.turn, phase: st.phase, phases: PHASES.map(p => ({ id: p, name: PHASE_NAMES[p], on: p === st.phase, past: PHASES.indexOf(p) < PHASES.indexOf(st.phase) })), init: st.init, next: NEXT[st.phase], verb: { movement: "Move", air: "Fly", weapon: "Declare fire", physical: "Attack" }[st.phase], up: act ? `${SIDE_NAMES[act.side]}: ${act.left} unit${act.left > 1 ? "s" : ""} to go` : ["movement", "air", "weapon"].includes(st.phase) ? "Everyone has acted" : st.phase === "physical" ? "No more physical attacks to declare" : null, sides: ["friendly", "hostile"].map(s => ({ name: SIDE_NAMES[s], roll: st.init?.[s], loser: st.loser === s && st.phase !== "initiative", units: list.filter(u => u.side === s) })) };
   }
-  static async #next(_e, el) { if (this.busy) return; this.busy = true; el.disabled = true; try { await advance(); } catch (err) { console.error(err); ui.notifications.error(`Battle console: ${err.message}`); } finally { this.busy = false; this.render(); } }
+  static async #next(_e, el) { if (this.busy) return; this.busy = true; el.disabled = true; try { await drive(); } finally { this.busy = false; if (this.rendered) this.render(); } }
   static #tok(el) { return canvas.scene.tokens.get(el.closest("[data-token]").dataset.token); }
   static #act(_e, el) { const t = BattleConsole.#tok(el), p = currentBattle()?.bt.phase; t?.object?.control({ releaseOthers: true }); return p === "movement" || p === "air" ? MovementPlanner.open(t) : p === "weapon" ? WeaponAttackApp.open(t) : PhysicalAttackApp.open(t); }
   static async #dismount(_e, el) { await UnitPlanner.dismount(BattleConsole.#tok(el)); return this.render(); }

@@ -173,3 +173,9 @@ test("Stress: 400 random battles keep every record sheet sane", () => {
     }
   }
 });
+test("On-map results are cut down to what reads at a glance", async () => {
+  const { brief, toSteps } = await import("../module/documents/fx.mjs");
+  assert.deepEqual(brief([{ t: "hit", dice: [5, 4], text: "10 damage to Left Arm" }, { t: "armor", text: "Left Arm: 4 armor, 0 left" }, { t: "structure", text: "Left Arm: 6 internal structure, 2 left" }, { t: "roll", dice: [2, 2], text: "Critical check, Left Arm: 4 → none" }]).map(x => x.text), ["10 damage to Left Arm, 2 structure left", "Critical check, Left Arm: 4 → none"]);
+  assert.equal(brief(Array.from({ length: 20 }, () => ({ text: "x" }))).length, 8);
+  const s = toSteps([{ head: "a", lines: [] }, { head: "b", from: "1", to: "2", hit: true, roll: { dice: [3, 4], total: 7, sum: 7 }, tn: 6, lines: [] }]); assert.equal(s.length, 1); assert.deepEqual(s[0].roll, { dice: [3, 4], total: 7, tn: 6, hit: true });
+});

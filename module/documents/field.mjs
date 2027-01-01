@@ -101,8 +101,8 @@ async function woundPilot(m, hits) {
 export const isSubmerged = (map, m) => submerged(map, U.losUnit(m));
 
 /* ------------------------------- Chat ------------------------------- */
-export async function postLog(title, sections, { subtitle = "", speaker = null, whisper = null } = {}) {
+export async function postLog(title, sections, { subtitle = "", speaker = null, whisper = null, flags = null } = {}) {
   const content = await foundry.applications.handlebars.renderTemplate(`systems/${ID}/templates/chat-log.hbs`, { title, subtitle, sections });
-  const data = { content, speaker: speaker ?? ChatMessage.getSpeaker({ alias: title }) }; if (whisper) data.whisper = whisper;
+  const data = { content, speaker: speaker ?? ChatMessage.getSpeaker({ alias: title }) }; if (whisper) data.whisper = whisper; if (flags) data.flags = { [ID]: flags };
   return ChatMessage.create(data);
 }
