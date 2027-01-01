@@ -1,0 +1,17 @@
+<div class="bt-planner">
+  {{#if immobile}}<p class="bt-warn">This unit is immobile.</p>{{/if}}{{#if stunned}}<p class="bt-warn">Crew stunned: cruising speed at most.</p>{{/if}}
+  <div class="bt-modes">{{#each modes}}<button type="button" data-action="mode" data-mode="{{id}}" class="mode-{{id}} {{#if active}}active{{/if}}" {{#if disabled}}disabled{{/if}}><span>{{label}}</span><b>{{mp}}</b></button>{{/each}}</div>
+  {{#if swarmed}}<p class="bt-warn">{{swarmed}} is swarming it.</p><button type="button" data-action="erratic" class="{{#if erratic}}active{{/if}}">Erratic maneuvers to shake it off</button>{{/if}}
+  {{#if mode}}
+  <div class="bt-meter"><span>MP</span><b>{{spent}} / {{budget}}</b><span>Hexes</span><b>{{hexes}}</b><span>Target mod</span><b>+{{tmm}}</b><span>Your aim</span><b>+{{amm}}</b><span>Hex</span><b>{{where}}</b>{{#if flyer}}<span>Elevation</span><b>{{elev}}</b>{{/if}}</div>
+  {{#unless inf}}<div class="bt-row"><button type="button" data-action="turn" data-dir="-1" {{#unless canTurn}}disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i> Left</button><button type="button" data-action="turn" data-dir="1" {{#unless canTurn}}disabled{{/unless}}>Right <i class="fa-solid fa-rotate-right"></i></button></div>{{/unless}}
+  {{#if vtol}}<div class="bt-row"><button type="button" data-action="climb" data-dir="1" {{#unless canUp}}disabled{{/unless}}>Climb 1</button><button type="button" data-action="climb" data-dir="-1" {{#unless canDown}}disabled{{/unless}}>Descend 1</button></div>{{#unless elev}}<p class="hint">Climb at least one elevation before moving.</p>{{/unless}}{{/if}}
+  {{#if lift}}<button type="button" data-action="lift">Take off (5 MP)</button>{{/if}}
+  {{#if rolls.length}}<p class="bt-warn"><b>Driving rolls:</b> {{#each rolls}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+  {{#if slow}}<p class="hint">This platoon cannot fire in a turn it moves.</p>{{/if}}
+  {{#if charge}}<button type="button" data-action="charge" class="{{#if chargeOn}}active{{/if}}">{{#if chargeOn}}Ramming {{charge}} (click to cancel){{else}}Ram {{charge}}{{/if}}</button>{{/if}}
+  {{else}}<p class="hint">Choose how this unit moves, then click hexes on the map.</p>{{/if}}
+  {{#each carriers}}<button type="button" data-action="mount" data-id="{{id}}" {{#if reason}}disabled{{/if}}>{{#if (eq mode "outside")}}Ride on{{else}}Board{{/if}} {{name}}</button>{{#if reason}}<p class="hint">{{reason}}</p>{{/if}}{{/each}}
+  <div class="bt-row"><button type="button" data-action="undo" {{#unless hasPlan}}disabled{{/unless}}>Clear path</button><button type="button" data-action="still">Stand still</button></div>
+  <button type="button" class="bt-primary" data-action="confirm" {{#unless hasPlan}}disabled{{/unless}}>Move</button>
+</div>

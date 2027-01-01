@@ -1,0 +1,29 @@
+{
+  "id": "mek-vtt",
+  "title": "Mek VTT",
+  "description": "Unofficial, fan-made, non-commercial system for hex-grid battles with BattleTech rules and characters from MechWarrior, 2nd Edition.",
+  "version": "1.3.0",
+  "compatibility": { "minimum": "13" },
+  "authors": [{ "name": "helm-memory-core" }],
+  "license": "LICENSE",
+  "url": "https://github.com/helm-memory-core/mek-vtt",
+  "manifest": "https://raw.githubusercontent.com/helm-memory-core/mek-vtt/main/system.json",
+  "download": "https://github.com/helm-memory-core/mek-vtt/archive/refs/tags/v1.3.0.zip",
+  "esmodules": ["mek-vtt.mjs"],
+  "styles": ["styles/system.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "documentTypes": { "Actor": { "mechwarrior": { "htmlFields": ["biography"] }, "mech": { "htmlFields": ["notes"] }, "vehicle": { "htmlFields": ["notes"] }, "infantry": { "htmlFields": ["notes"] }, "protomech": { "htmlFields": ["notes"] }, "aero": { "htmlFields": ["notes"] } }, "Item": { "skill": { "htmlFields": ["description"] }, "advantage": { "htmlFields": ["description"] }, "personalWeapon": { "htmlFields": ["description"] }, "gear": { "htmlFields": ["description"] }, "mechWeapon": { "htmlFields": ["description"] }, "ammo": { "htmlFields": ["description"] }, "mechEquipment": { "htmlFields": ["description"] } } },
+  "packs": [
+    { "name": "mech-weapons", "label": "'Mech Weapons and Equipment", "path": "packs/mech-weapons", "type": "Item", "system": "mek-vtt" },
+    { "name": "mechs", "label": "'Mechs", "path": "packs/mechs", "type": "Actor", "system": "mek-vtt" },
+    { "name": "vehicles", "label": "Vehicles", "path": "packs/vehicles", "type": "Actor", "system": "mek-vtt" },
+    { "name": "infantry", "label": "Infantry and Battle Armor", "path": "packs/infantry", "type": "Actor", "system": "mek-vtt" },
+    { "name": "protomechs", "label": "ProtoMechs", "path": "packs/protomechs", "type": "Actor", "system": "mek-vtt" },
+    { "name": "aerospace", "label": "Aerospace and Conventional Fighters", "path": "packs/aerospace", "type": "Actor", "system": "mek-vtt" },
+    { "name": "personal-weapons", "label": "Personal Weapons", "path": "packs/personal-weapons", "type": "Item", "system": "mek-vtt" },
+    { "name": "skills", "label": "Skills and Advantages", "path": "packs/skills", "type": "Item", "system": "mek-vtt" }
+  ],
+  "grid": { "type": 4, "distance": 1, "units": "hex" },
+  "primaryTokenAttribute": "armorBar",
+  "secondaryTokenAttribute": "structureBar"
+}

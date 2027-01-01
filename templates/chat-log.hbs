@@ -1,0 +1,3 @@
+<div class="btmw bt-chat"><header><h3>{{title}}</h3>{{#if subtitle}}<p>{{subtitle}}</p>{{/if}}</header>
+{{#each sections}}<section class="{{#if roll}}{{#if hit}}hit{{else}}miss{{/if}}{{/if}}">{{#if head}}<h4><span>{{head}}</span>{{#if roll}}<span class="res">{{#each roll.dice}}<i class="die">{{this}}</i>{{/each}} vs {{tn}}+ <b>{{#if hit}}HIT{{else}}MISS{{/if}}</b></span>{{/if}}</h4>{{/if}}
+{{#if lines.length}}<ul>{{#each lines}}<li class="l-{{t}}">{{#each dice}}<i class="die">{{this}}</i>{{/each}}{{text}}</li>{{/each}}</ul>{{/if}}</section>{{/each}}</div>

@@ -1,0 +1,6 @@
+<div class="bt-physical">
+  {{#if twists}}{{#if canTwist}}<div class="bt-seg"><button type="button" data-action="twist" data-dir="-1" class="{{#if (eq twist -1)}}active{{/if}}">Twist left</button><button type="button" data-action="twist" data-dir="0" class="{{#if (eq twist 0)}}active{{/if}}">Forward</button><button type="button" data-action="twist" data-dir="1" class="{{#if (eq twist 1)}}active{{/if}}">Twist right</button></div>{{/if}}{{/if}}
+  <ul>{{#each opts}}<li class="{{#if on}}on{{/if}} {{#if reason}}off{{/if}}"><button type="button" data-action="pick" data-id="{{id}}" {{#if reason}}disabled{{/if}} data-tooltip="{{breakdown}}"><span><b>{{label}}</b> at {{target}}<small>{{#if reason}}{{reason}}{{else}}{{dmg}}{{#if (ne type "push")}} damage{{/if}}{{/if}}</small></span><span class="tn">{{tn}}{{#unless reason}}+ <small>{{chance}}%</small>{{/unless}}</span></button></li>{{/each}}</ul>
+  <p class="hint">One kind of physical attack per turn.{{#if twists}} You may punch with both arms. A missed kick forces a piloting roll.{{/if}}</p>
+  <footer class="bt-row"><button type="button" data-action="hold">No attack</button><button type="button" class="bt-primary" data-action="declare" {{#unless any}}disabled{{/unless}}>Declare</button></footer>
+</div>

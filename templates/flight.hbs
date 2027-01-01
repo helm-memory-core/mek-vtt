@@ -1,0 +1,18 @@
+<div class="bt-planner bt-flight">
+  <p class="hint">{{scale}}{{#if ground}}: 16 hexes per point of velocity{{/if}}</p>
+  {{#if lost}}<p class="bt-warn">Out of control: it cannot steer or use thrust this turn.</p>{{/if}}
+  {{#if waiting}}<p class="bt-warn">Off the map. Click an edge hex to fly back in, when the gamemaster agrees it has come around.</p>{{/if}}
+  <div class="bt-steps"><span>Velocity</span><button type="button" data-action="nudge" data-k="dv" data-d="-1" aria-label="Slow down">−</button><b>{{vel}}</b><button type="button" data-action="nudge" data-k="dv" data-d="1" aria-label="Speed up">+</button>
+  {{#if air}}<span>Altitude</span><button type="button" data-action="nudge" data-k="dAlt" data-d="-1" aria-label="Descend">−</button><b>{{alt}}</b><button type="button" data-action="nudge" data-k="dAlt" data-d="1" aria-label="Climb">+</button>{{/if}}</div>
+  <p>Thrust used: <b class="{{#if over}}bad{{/if}}">{{thrust}}</b> of {{safe}} safe, {{max}} maximum. A turn is free after {{need}} straight hexes.</p>
+  <p class="hint">{{#if mark}}Hex {{mark}} selected, {{markN}} along the path.{{else}}Click a hex on the path to turn there or start an attack run.{{/if}}</p>
+  <div class="bt-row"><button type="button" data-action="turn" data-dir="-1"><i class="fa-solid fa-rotate-left"></i> Left</button><button type="button" data-action="turn" data-dir="1">Right <i class="fa-solid fa-rotate-right"></i></button><button type="button" data-action="undo">Reset</button></div>
+  {{#if maneuvers.length}}<label>Maneuver <select name="maneuver"><option value="">None</option>{{#each maneuvers}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+  {{#if anyFace}}<label>Finish facing <select name="face">{{#each faces}}<option value="{{i}}" {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select></label>{{/if}}
+  <button type="button" data-action="evade" class="{{#if evade}}active{{/if}}">Evasive action (2 thrust, no attacks)</button>
+  {{#if ground}}<label>Attack run <select name="attack"><option value="">None</option>{{#each attacks}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{#if long}}<label>Hexes in the run <input type="number" name="len" value="{{run.n}}" min="1" max="{{runMax}}"></label>{{/if}}{{#if prob}}<p class="bt-warn">{{prob}}</p>{{else}}{{#if covered}}<p class="hint">Covers {{covered}}.</p>{{/if}}{{/if}}{{/if}}
+  {{#if out.offmap}}<p class="hint">This path leaves the map.</p>{{/if}}
+  {{#each problems}}<p class="bt-warn">{{this}}</p>{{/each}}
+  {{#if rolls.length}}<p class="bt-warn"><b>Control rolls:</b> {{#each rolls}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+  <button type="button" class="bt-primary" data-action="confirm" {{#unless ok}}disabled{{/unless}}>Fly</button>
+</div>

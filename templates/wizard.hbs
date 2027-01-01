@@ -1,0 +1,38 @@
+<div class="bt-wizard">
+<nav class="wiz-steps">{{#each steps}}<button type="button" data-action="step" data-step="{{id}}" class="{{#if on}}active{{/if}} {{#if bad}}bad{{/if}}"><b>{{n}}</b> {{label}}</button>{{/each}}</nav>
+<div class="wiz-body">
+{{#if is.priorities}}
+  <div class="wiz-two"><label>Name <input name="name" value="{{d.name}}" placeholder="Required"></label><label>Concept <input name="concept" value="{{d.concept}}" placeholder="What makes this character interesting?"></label></div>
+  <p>Give each category a different priority from 0 to 4. Choosing one that is taken swaps the two.</p>
+  <table class="wiz-matrix"><thead><tr><th>Priority</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody>{{#each matrix}}<tr><th>{{label}}</th>{{#each cells}}<td><button type="button" data-action="prio" data-c="{{../c}}" data-n="{{n}}" class="{{#if on}}active{{/if}}">{{text}}</button></td>{{/each}}</tr>{{/each}}</tbody></table>
+  <label class="chk"><input type="checkbox" name="flexible" {{#if d.flexible}}checked{{/if}}> Flexible priorities: spread 10 points freely (gamemaster's option){{#if d.flexible}}, {{v.budget.priority.[0]}} of 10 used{{/if}}</label>
+{{/if}}
+{{#if is.attributes}}
+  <p><b>{{left.attributes}}</b> of {{v.budget.attributes.[1]}} attribute points left. Intuition costs two points per level.</p>
+  <table class="wiz-attr"><thead><tr><th>Attribute</th><th>Points</th><th>Racial</th><th>Value</th><th>Maximum</th><th>Saving roll</th></tr></thead><tbody>{{#each attrs}}<tr class="{{#if over}}bad{{/if}}"><th>{{n}}{{#if half}}<small>half value</small>{{/if}}</th><td class="step"><button type="button" data-action="pt" data-key="{{k}}" data-v="-1" aria-label="Lower {{n}}">−</button><b>{{pts}}</b><button type="button" data-action="pt" data-key="{{k}}" data-v="1" aria-label="Raise {{n}}">+</button></td><td>{{mod}}</td><td class="big">{{val}}</td><td>{{max}}</td><td>{{save}}+</td></tr>{{/each}}</tbody></table>
+  <div class="wiz-chars">{{#each chars}}<div><span>{{n}}</span><b>{{v}}+</b><small>18 − ({{from}})</small></div>{{/each}}</div>
+  <p class="hint">Lower is better. Every skill roll starts from one of these four numbers, minus your skill level.</p>
+{{/if}}
+{{#if is.advantages}}
+  <p><b>{{left.advantages}}</b> of {{v.budget.advantages.[1]}} advantage points left.</p>
+  {{#if advs.length}}<ul class="wiz-advs">{{#each advs}}<li><b>{{name}}</b> <span>{{cost}} pt{{#if note}}, {{note}}{{/if}}</span>{{#if attr}}<select name="detail{{i}}"><option value="">Choose attribute</option>{{#each attr}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select>{{/if}}{{#if skill}}<select name="detail{{i}}"><option value="">Choose skill</option>{{#each skill}}<option {{#if sel}}selected{{/if}}>{{s}}</option>{{/each}}</select>{{/if}}<button type="button" data-action="dropAdv" data-i="{{i}}">Remove</button></li>{{/each}}</ul>{{/if}}
+  <div class="wiz-pick">{{#each advList}}<button type="button" data-action="addAdv" data-name="{{n}}" data-cost="{{c}}" {{#if disabled}}disabled{{/if}}><span>{{label}}</span><b>{{c}}</b></button>{{/each}}</div>
+{{/if}}
+{{#if is.skills}}
+  <p><b>{{left.skills}}</b> of {{v.budget.skills.[1]}} skill points left. No skill may start above your Learn of {{v.attr.lrn}}.</p>
+  <label>Training package <select name="package"><option value="">None, buy skills one by one</option>{{#each packages}}<option value="{{n}}" {{#if sel}}selected{{/if}}>{{n}} ({{cost}} points)</option>{{/each}}</select></label>
+  {{#if sphere}}<fieldset><legend>Package skills</legend><div class="wiz-two">{{#each sphere.lists}}<label>{{#if optional}}Second specialty (optional){{else}}Specialty{{/if}} <select name="list{{i}}">{{#if optional}}<option value="">None</option>{{/if}}{{#each opts}}<option {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select></label>{{/each}}</div>
+    <ul class="hint">{{#each sphere.required}}<li>{{this}}</li>{{/each}}</ul><div class="wiz-choices">{{#each sphere.choices}}<label><span>Level {{lv}}</span><select name="choice{{i}}"><option value="">Choose</option>{{#each opts}}<option {{#if sel}}selected{{/if}}>{{s}}</option>{{/each}}</select></label>{{/each}}</div></fieldset>{{/if}}
+  <table class="wiz-skills"><thead><tr><th>Skill</th><th>Level</th><th>Target</th><th>Next level costs</th></tr></thead><tbody>{{#each skillRows}}<tr><th>{{n}}{{#if base}}<small>package {{base}}</small>{{/if}}</th><td class="step"><button type="button" data-action="lv" data-skill="{{n}}" data-v="-1" {{#unless canDown}}disabled{{/unless}} aria-label="Lower {{n}}">−</button><b>{{lv}}</b><button type="button" data-action="lv" data-skill="{{n}}" data-v="1" {{#unless canUp}}disabled{{/unless}} aria-label="Raise {{n}}">+</button></td><td class="big">{{tn}}+</td><td>{{next}}</td></tr>{{/each}}</tbody></table>
+  <div class="wiz-add"><select name="newSkill" aria-label="Skill to add">{{#each skillAdd}}<option>{{this}}</option>{{/each}}</select><input name="newSpecialty" placeholder="Specialty, for career or interest skills"><button type="button" data-action="addSkill">Add skill</button></div>
+{{/if}}
+{{#if is.finish}}
+  {{#if errors.length}}<div class="bt-warn"><b>Fix these before finishing:</b><ul>{{#each errors}}<li><a data-action="step" data-step="{{step}}">{{t}}</a></li>{{/each}}</ul></div>{{/if}}
+  <div class="wiz-sum"><div><span>Race</span><b>{{v.race}}</b></div><div><span>Edge</span><b>{{v.edge}}</b></div><div><span>Starting funds</span><b>{{v.funds.assets}} C-Bills</b></div><div><span>Gear allowance</span><b>{{v.funds.equipment}} C-Bills</b><small>Availability {{v.funds.availability}}</small></div><div><span>BattleMech</span><b>{{v.mech}}</b></div></div>
+  {{#if hasClass}}<fieldset><legend>Your {{v.mech}} 'Mech</legend>
+    <div class="wiz-two"><label>Roll on the assignment table for <select name="column">{{#each columns}}<option value="{{i}}" {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select></label><button type="button" data-action="rollMech">Roll 2D6</button></div>{{#if rolled}}<p>Rolled {{rolled.total}}: <b>{{rolled.name}}</b></p>{{/if}}
+    <label>Assign a 'Mech from this world <select name="mechId"><option value="">Decide later</option>{{#each mechs}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}</select></label><p class="hint">Lists unassigned 'Mechs of the right weight class. Drag one in from the 'Mechs compendium or import it first.</p></fieldset>{{else}}<p>This character starts Dispossessed, without a 'Mech.</p>{{/if}}
+{{/if}}
+</div>
+<footer>{{#if stepErrors.length}}<ul class="bt-warn">{{#each stepErrors}}<li>{{t}}</li>{{/each}}</ul>{{/if}}<div class="bt-row">{{#if prev}}<button type="button" data-action="step" data-step="{{prev}}">Back</button>{{/if}}{{#if next}}<button type="button" class="bt-primary" data-action="step" data-step="{{next}}">Next</button>{{else}}<button type="button" class="bt-primary" data-action="create" {{#unless ready}}disabled{{/unless}}>{{#if replacing}}Apply to character{{else}}Create character{{/if}}</button>{{/if}}</div></footer>
+</div>

@@ -1,0 +1,8 @@
+# Intermediate JSON written by tools/build-packs.mjs
+src-data/
+# LevelDB run-time files
+packs/*/LOCK
+packs/*/LOG
+packs/*/LOG.old
+node_modules/
+.DS_Store

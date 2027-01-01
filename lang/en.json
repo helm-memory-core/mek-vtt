@@ -1,0 +1,1 @@
+{ "TYPES": { "Actor": { "mechwarrior": "MechWarrior", "mech": "BattleMech", "vehicle": "Vehicle", "infantry": "Infantry", "protomech": "ProtoMech", "aero": "Fighter" }, "Item": { "skill": "Skill", "advantage": "Advantage", "personalWeapon": "Personal Weapon", "gear": "Gear", "mechWeapon": "'Mech Weapon", "ammo": "'Mech Ammunition", "mechEquipment": "'Mech Equipment" } } }

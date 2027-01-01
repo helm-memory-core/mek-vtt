@@ -1,0 +1,10 @@
+<div class="bt-console">
+{{#if none}}<p>No battle is running on this scene.</p>{{#if gm}}{{#if hex}}<p class="hint">Place at least two unit tokens: 'Mechs, vehicles, infantry, ProtoMechs or fighters. A token's disposition decides its side: friendly on one, everything else on the other.</p><button type="button" class="bt-primary" data-action="next">Start battle</button>{{else}}<p class="bt-warn">This scene is not on a "Hexagonal Columns - Odd" grid. Make one with New Mapsheet in the token controls.</p>{{/if}}{{/if}}
+{{else}}
+  <header><h2>Turn {{turn}}</h2><ol class="bt-phases">{{#each phases}}<li class="{{#if on}}on{{/if}} {{#if past}}past{{/if}}">{{name}}</li>{{/each}}</ol>{{#if up}}<p class="bt-up">{{up}}</p>{{/if}}</header>
+  <div class="bt-units">{{#each sides}}<section><h3>{{name}}{{#if roll}} <small>initiative {{roll}}{{#if loser}}, acts first{{/if}}</small>{{/if}}</h3>
+    {{#each units}}<article data-token="{{id}}" class="{{#if dead}}dead{{/if}} {{#if up}}up{{/if}}"><img src="{{img}}" alt="" data-action="focus"><div class="who"><a data-action="sheet">{{name}}</a><small>{{#if dead}}{{reason}}{{else}}{{pilot}} · MP {{mv}}{{#each tags}} · <em>{{this}}</em>{{/each}}{{/if}}</small>
+      {{#unless dead}}<div class="bars"><span title="Armor {{armor}}%"><i style="width:{{armor}}%"></i></span><span class="is" title="Structure {{structure}}%"><i style="width:{{structure}}%"></i></span></div>{{/unless}}</div>
+      {{#unless dead}}{{#unless cool}}<span class="heat {{#if hot}}hot{{/if}}" title="Heat">{{heat}}°</span>{{/unless}}{{#if dismount}}<button type="button" data-action="dismount">Dismount</button>{{/if}}{{#if can}}<button type="button" data-action="act">{{@root.verb}}</button>{{else}}{{#if acted}}<span class="done">Done{{#if declared}} <a data-action="withdraw" title="Take back">undo</a>{{/if}}</span>{{/if}}{{/if}}{{/unless}}</article>{{/each}}</section>{{/each}}</div>
+  {{#if gm}}<footer class="bt-row"><button type="button" data-action="end">End battle</button><button type="button" class="bt-primary" data-action="next">{{next}}</button></footer>{{/if}}
+{{/if}}</div>

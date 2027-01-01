@@ -1,0 +1,28 @@
+# Mek VTT Licensing Information
+
+Mek VTT uses the same licensing approach as [MegaMek](https://github.com/MegaMek/megamek):
+
+1. **GNU General Public License v3.0 (GPLv3)** for all code. Full text: [LICENSE.code](LICENSE.code)
+2. **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** for all game data and assets. Full text: [LICENSE.assets](LICENSE.assets)
+
+## Code: GPLv3
+
+You can use, modify and distribute the code. If you distribute a modified version, it must also be under GPLv3 and you must provide its source.
+
+Applies to `mek-vtt.mjs`, `module/`, `templates/`, `styles/`, `lang/`, `tools/`, `system.json` and the `.mjs` files in `tests/`.
+
+## Data and assets: CC BY-NC-SA 4.0
+
+You can share and adapt the material if you give credit, do not use it commercially, and keep the same license.
+
+Applies to `packs/`, `assets/`, `tests/fixtures/`, `tools/raw-weapons.json` and the documentation.
+
+Most of the unit data was made by the MegaMek Team. See [NOTICE.md](NOTICE.md) for the credit and a list of files.
+
+## Intellectual property notices
+
+Mek VTT is an unofficial, fan-created adaptation. It is not affiliated with, endorsed by, or licensed by Microsoft Corporation, The Topps Company, Inc., Catalyst Game Labs or the MegaMek Team.
+
+MechWarrior, BattleMech, 'Mech and AeroTech are registered trademarks of The Topps Company, Inc. All Rights Reserved. Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of InMediaRes Productions, LLC. The BattleTech name for electronic games is a trademark of Microsoft Corporation.
+
+These licenses cover only what this project's contributors and the MegaMek Team have the right to license. They grant no rights in the BattleTech or MechWarrior games, rulebooks, settings or trademarks.

@@ -1,0 +1,3380 @@
+[
+ {
+  "name": "Artillery Cannon, Thumper",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "AE",
+   "DB",
+   "F"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "5",
+  "min": 3,
+  "short": 4,
+  "medium": 9,
+  "long": 14,
+  "tonnage": 10,
+  "slots": 7,
+  "shots": 20
+ },
+ {
+  "name": "Artillery Cannon, Sniper",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "AE",
+   "DB",
+   "F"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "10",
+  "min": 2,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 15,
+  "slots": 10,
+  "shots": 10
+ },
+ {
+  "name": "Artillery Cannon, Long Tom",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "AE",
+   "DB",
+   "F"
+  ],
+  "heatRaw": "20",
+  "damageRaw": "20 (10)",
+  "min": 4,
+  "short": 6,
+  "medium": 13,
+  "long": 20,
+  "tonnage": 20,
+  "slots": 15,
+  "shots": 5
+ },
+ {
+  "name": "Autocannon/2",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 4,
+  "short": 8,
+  "medium": 16,
+  "long": 24,
+  "tonnage": 6,
+  "slots": 1,
+  "shots": 45
+ },
+ {
+  "name": "Autocannon/5",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "5",
+  "min": 3,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 8,
+  "slots": 4,
+  "shots": 20
+ },
+ {
+  "name": "Autocannon/10",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 12,
+  "slots": 7,
+  "shots": 10
+ },
+ {
+  "name": "Autocannon/20",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "7",
+  "damageRaw": "20",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 14,
+  "slots": 10,
+  "shots": 5
+ },
+ {
+  "name": "Light Gauss Rifle",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "X"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "8",
+  "min": 3,
+  "short": 8,
+  "medium": 17,
+  "long": 25,
+  "tonnage": 12,
+  "slots": 5,
+  "shots": 16
+ },
+ {
+  "name": "Gauss Rifle",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "X"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "15",
+  "min": 2,
+  "short": 7,
+  "medium": 15,
+  "long": 22,
+  "tonnage": 15,
+  "slots": 7,
+  "shots": 8
+ },
+ {
+  "name": "Heavy Gauss Rifle",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "V",
+   "X"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "25/20/10",
+  "min": 4,
+  "short": 6,
+  "medium": 13,
+  "long": 20,
+  "tonnage": 18,
+  "slots": 11,
+  "shots": 4
+ },
+ {
+  "name": "Improved Heavy Gauss",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "X"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "22",
+  "min": 3,
+  "short": 6,
+  "medium": 12,
+  "long": 19,
+  "tonnage": 20,
+  "slots": 11,
+  "shots": 4
+ },
+ {
+  "name": "Magshot Gauss Rifle",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "X"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 0.5,
+  "slots": 2,
+  "shots": 50
+ },
+ {
+  "name": "Silver Bullet Gauss",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "C",
+   "DB",
+   "F",
+   "X"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "C1/15",
+  "min": 2,
+  "short": 7,
+  "medium": 15,
+  "long": 22,
+  "tonnage": 15,
+  "slots": 7,
+  "shots": 8
+ },
+ {
+  "name": "LB 2-X AC",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 4,
+  "short": 9,
+  "medium": 18,
+  "long": 27,
+  "tonnage": 6,
+  "slots": 4,
+  "shots": 45
+ },
+ {
+  "name": "LB 5-X AC",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "5",
+  "min": 3,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 8,
+  "slots": 5,
+  "shots": 20
+ },
+ {
+  "name": "LB 10-X AC",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 11,
+  "slots": 6,
+  "shots": 10
+ },
+ {
+  "name": "LB 20-X AC",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "20",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 14,
+  "slots": 11,
+  "shots": 5
+ },
+ {
+  "name": "Light AC/2",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 4,
+  "slots": 1,
+  "shots": 45
+ },
+ {
+  "name": "Light AC/5",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "5",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": 20
+ },
+ {
+  "name": "Light Machine Gun",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "1",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 200
+ },
+ {
+  "name": "Machine Gun",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "2",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 200
+ },
+ {
+  "name": "Heavy Machine Gun",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": null,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": 100
+ },
+ {
+  "name": "Light Rifle (Cannon)",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "3**",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 3,
+  "slots": 1,
+  "shots": 18
+ },
+ {
+  "name": "Medium Rifle (Cannon)",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "6**",
+  "min": 1,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": 9
+ },
+ {
+  "name": "Heavy Rifle (Cannon)",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "9**",
+  "min": 2,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 8,
+  "slots": 3,
+  "shots": 6
+ },
+ {
+  "name": "Rotary AC/2",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R",
+   "S"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "2/Sht, R6",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 8,
+  "slots": 3,
+  "shots": 45
+ },
+ {
+  "name": "Rotary AC/5",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R",
+   "S"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "5/Sht, R6",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 10,
+  "slots": 6,
+  "shots": 20
+ },
+ {
+  "name": "Ultra AC/2",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "2/Sht, R2",
+  "min": 3,
+  "short": 8,
+  "medium": 17,
+  "long": 25,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": 45
+ },
+ {
+  "name": "Ultra AC/5",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "5/Sht, R2",
+  "min": 2,
+  "short": 6,
+  "medium": 13,
+  "long": 20,
+  "tonnage": 9,
+  "slots": 5,
+  "shots": 20
+ },
+ {
+  "name": "Ultra AC/10",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "4/Sht",
+  "damageRaw": "10/Sht, R2",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 13,
+  "slots": 7,
+  "shots": 10
+ },
+ {
+  "name": "Ultra AC/20",
+  "tech": "IS",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "8/Sht",
+  "damageRaw": "20/Sht, R2",
+  "min": 0,
+  "short": 3,
+  "medium": 7,
+  "long": 10,
+  "tonnage": 15,
+  "slots": 10,
+  "shots": 5
+ },
+ {
+  "name": "Binary (Blazer) Cannon",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "16",
+  "damageRaw": "12",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 9,
+  "slots": 4,
+  "shots": null
+ },
+ {
+  "name": "Bombast Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "**",
+  "damageRaw": "**",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "Flamer",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "2**",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Flamer",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2**",
+  "min": 0,
+  "short": 3,
+  "medium": 5,
+  "long": 7,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Heavy Flamer",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "4**",
+  "min": 0,
+  "short": 2,
+  "medium": 3,
+  "long": 4,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": 10
+ },
+ {
+  "name": "Small Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Medium Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "5",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Large Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "8",
+  "damageRaw": "8",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "ER Small Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 5,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Medium Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "5",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Large Laser",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "12",
+  "damageRaw": "8",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 19,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Light Plasma Rifle",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "4**",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": 20
+ },
+ {
+  "name": "Plasma Rifle",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "10**",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 6,
+  "slots": 2,
+  "shots": 10
+ },
+ {
+  "name": "Heavy Plasma Rifle",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "12",
+  "damageRaw": "12**",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 9,
+  "slots": 3,
+  "shots": 8
+ },
+ {
+  "name": "Light PPC",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "5",
+  "min": 3,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "PPC",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "10",
+  "min": 3,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "Heavy PPC",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "15",
+  "damageRaw": "15",
+  "min": 3,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 10,
+  "slots": 4,
+  "shots": null
+ },
+ {
+  "name": "ER PPC",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "15",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 23,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "Snub-Nose PPC",
+  "tech": "IS",
+  "category": "energy",
+  "types": [
+   "DE",
+   "V"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "10/8/5",
+  "min": 0,
+  "short": 9,
+  "medium": 13,
+  "long": 15,
+  "tonnage": 6,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Small Pulse Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Medium Pulse Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "6",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Large Pulse Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "9",
+  "min": 0,
+  "short": 3,
+  "medium": 7,
+  "long": 10,
+  "tonnage": 7,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Small Re-engineered Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "4",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Medium Re-engineered Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "6",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 2.5,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Large Re-engineered Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "9",
+  "damageRaw": "9",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 8,
+  "slots": 5,
+  "shots": null
+ },
+ {
+  "name": "Small VSP Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P",
+   "V"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "5/4/3",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Medium VSP Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P",
+   "V"
+  ],
+  "heatRaw": "7",
+  "damageRaw": "9/7/5",
+  "min": 0,
+  "short": 2,
+  "medium": 5,
+  "long": 9,
+  "tonnage": 4,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Large VSP Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P",
+   "V"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "11/9/7",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 15,
+  "tonnage": 9,
+  "slots": 4,
+  "shots": null
+ },
+ {
+  "name": "Small X-Pulse Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 5,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Medium X-Pulse Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "6",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Large X-Pulse Laser",
+  "tech": "IS",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "14",
+  "damageRaw": "9",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 7,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "LRM 5",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "1/Msl, C5/5",
+  "min": 6,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": 24
+ },
+ {
+  "name": "LRM 10",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 6,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": 12
+ },
+ {
+  "name": "LRM 15",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "1/Msl, C5/15",
+  "min": 6,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": 8
+ },
+ {
+  "name": "LRM 20",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 6,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 10,
+  "slots": 5,
+  "shots": 6
+ },
+ {
+  "name": "Enhanced LRM 5",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "1/Msl, C5/5",
+  "min": 3,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": 24
+ },
+ {
+  "name": "Enhanced LRM 10",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 3,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 6,
+  "slots": 4,
+  "shots": 12
+ },
+ {
+  "name": "Enhanced LRM 15",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "1/Msl, C5/15",
+  "min": 3,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 9,
+  "slots": 6,
+  "shots": 8
+ },
+ {
+  "name": "Enhanced LRM 20",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 3,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 12,
+  "slots": 9,
+  "shots": 6
+ },
+ {
+  "name": "Extended LRM 5",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "1/Msl, C5/5",
+  "min": 10,
+  "short": 12,
+  "medium": 22,
+  "long": 38,
+  "tonnage": 6,
+  "slots": 1,
+  "shots": 18
+ },
+ {
+  "name": "Extended LRM 10",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 10,
+  "short": 12,
+  "medium": 22,
+  "long": 38,
+  "tonnage": 8,
+  "slots": 4,
+  "shots": 9
+ },
+ {
+  "name": "Extended LRM 15",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "8",
+  "damageRaw": "1/Msl, C5/15",
+  "min": 10,
+  "short": 12,
+  "medium": 22,
+  "long": 38,
+  "tonnage": 12,
+  "slots": 6,
+  "shots": 6
+ },
+ {
+  "name": "Extended LRM 20",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 10,
+  "short": 12,
+  "medium": 22,
+  "long": 38,
+  "tonnage": 18,
+  "slots": 8,
+  "shots": 4
+ },
+ {
+  "name": "MML 3",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heat": 2,
+  "tonnage": 1.5,
+  "slots": 2,
+  "modes": [
+   {
+    "label": "LRM",
+    "damage": "1/Msl, C3/3",
+    "min": 6,
+    "short": 7,
+    "medium": 14,
+    "long": 21,
+    "shots": 40
+   },
+   {
+    "label": "SRM",
+    "damage": "2/Msl, C2/3",
+    "min": 0,
+    "short": 3,
+    "medium": 6,
+    "long": 9,
+    "shots": 33
+   }
+  ]
+ },
+ {
+  "name": "MML 5",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heat": 3,
+  "tonnage": 3,
+  "slots": 3,
+  "modes": [
+   {
+    "label": "LRM",
+    "damage": "1/Msl, C5/5",
+    "min": 6,
+    "short": 7,
+    "medium": 14,
+    "long": 21,
+    "shots": 24
+   },
+   {
+    "label": "SRM",
+    "damage": "2/Msl, C2/5",
+    "min": 0,
+    "short": 3,
+    "medium": 6,
+    "long": 9,
+    "shots": 20
+   }
+  ]
+ },
+ {
+  "name": "MML 7",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heat": 4,
+  "tonnage": 4.5,
+  "slots": 4,
+  "modes": [
+   {
+    "label": "LRM",
+    "damage": "1/Msl, C5/7",
+    "min": 6,
+    "short": 7,
+    "medium": 14,
+    "long": 21,
+    "shots": 17
+   },
+   {
+    "label": "SRM",
+    "damage": "2/Msl, C2/7",
+    "min": 0,
+    "short": 3,
+    "medium": 6,
+    "long": 9,
+    "shots": 14
+   }
+  ]
+ },
+ {
+  "name": "MML 9",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heat": 5,
+  "tonnage": 6,
+  "slots": 5,
+  "modes": [
+   {
+    "label": "LRM",
+    "damage": "1/Msl, C5/9",
+    "min": 6,
+    "short": 7,
+    "medium": 14,
+    "long": 21,
+    "shots": 13
+   },
+   {
+    "label": "SRM",
+    "damage": "2/Msl, C2/9",
+    "min": 0,
+    "short": 3,
+    "medium": 6,
+    "long": 9,
+    "shots": 11
+   }
+  ]
+ },
+ {
+  "name": "MRM 10",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 0,
+  "short": 3,
+  "medium": 8,
+  "long": 15,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": 24
+ },
+ {
+  "name": "MRM 20",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 0,
+  "short": 3,
+  "medium": 8,
+  "long": 15,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": 12
+ },
+ {
+  "name": "MRM 30",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "1/Msl, C5/30",
+  "min": 0,
+  "short": 3,
+  "medium": 8,
+  "long": 15,
+  "tonnage": 10,
+  "slots": 5,
+  "shots": 8
+ },
+ {
+  "name": "MRM 40",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "12",
+  "damageRaw": "1/Msl, C5/40",
+  "min": 0,
+  "short": 3,
+  "medium": 8,
+  "long": 15,
+  "tonnage": 12,
+  "slots": 7,
+  "shots": 6
+ },
+ {
+  "name": "Narc Missile Beacon",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "M",
+   "S"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": 6
+ },
+ {
+  "name": "iNarc Missile Beacon",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "M",
+   "S"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": 4,
+  "medium": 9,
+  "long": 15,
+  "tonnage": 5,
+  "slots": 3,
+  "shots": 4
+ },
+ {
+  "name": "Rocket Launcher 10",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "OS"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 0,
+  "short": 5,
+  "medium": 11,
+  "long": 18,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Rocket Launcher 15",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "OS"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "1/Msl, C5/15",
+  "min": 0,
+  "short": 4,
+  "medium": 9,
+  "long": 15,
+  "tonnage": 1,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Rocket Launcher 20",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "OS"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 0,
+  "short": 3,
+  "medium": 7,
+  "long": 12,
+  "tonnage": 1.5,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "SRM 2",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "2/Msl, C2/2",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": 50
+ },
+ {
+  "name": "SRM 4",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "2/Msl, C2/4",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": 25
+ },
+ {
+  "name": "SRM 6",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2/Msl, C2/6",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": 15
+ },
+ {
+  "name": "Streak SRM 2",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "2/Msl, C2/2",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": 50
+ },
+ {
+  "name": "Streak SRM 4",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "2/Msl, C2/4",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 3,
+  "slots": 1,
+  "shots": 25
+ },
+ {
+  "name": "Streak SRM 6",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2/Msl, C2/6",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 4.5,
+  "slots": 2,
+  "shots": 15
+ },
+ {
+  "name": "Thunderbolt 5",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "M"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "5",
+  "min": 5,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 3,
+  "slots": 1,
+  "shots": 12
+ },
+ {
+  "name": "Thunderbolt 10",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "M"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "10",
+  "min": 5,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 7,
+  "slots": 2,
+  "shots": 6
+ },
+ {
+  "name": "Thunderbolt 15",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "M"
+  ],
+  "heatRaw": "7",
+  "damageRaw": "15",
+  "min": 5,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 11,
+  "slots": 3,
+  "shots": 4
+ },
+ {
+  "name": "Thunderbolt 20",
+  "tech": "IS",
+  "category": "missile",
+  "types": [
+   "M"
+  ],
+  "heatRaw": "8",
+  "damageRaw": "20",
+  "min": 5,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 15,
+  "slots": 5,
+  "shots": 3
+ },
+ {
+  "name": "Arrow IV",
+  "tech": "IS",
+  "category": "artillery",
+  "types": [],
+  "heatRaw": "10",
+  "damageRaw": "**",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 15,
+  "slots": 15,
+  "shots": 5
+ },
+ {
+  "name": "Active Probe, Beagle",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 4,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Active Probe, Bloodhound",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 8,
+  "tonnage": 2,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "Anti-Missile System",
+  "tech": "IS",
+  "category": "special",
+  "types": [],
+  "heatRaw": "1",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 12
+ },
+ {
+  "name": "Anti-Missile System, Laser",
+  "tech": "IS",
+  "category": "special",
+  "types": [],
+  "heatRaw": "7",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 1.5,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "ECM Suite, Angel",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 6,
+  "tonnage": 2,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "ECM Suite, Guardian",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 6,
+  "tonnage": 1.5,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "A-Pod",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "AI",
+   "OS",
+   "PB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "B-Pod",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "OS",
+   "PB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "M-Pod",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "C",
+   "OS",
+   "V"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "15/10/5; C1",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Target Acquisition Gear (TAG)",
+  "tech": "IS",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": 5,
+  "medium": 9,
+  "long": 15,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "LB 2-X AC",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 4,
+  "short": 10,
+  "medium": 20,
+  "long": 30,
+  "tonnage": 5,
+  "slots": 3,
+  "shots": 45
+ },
+ {
+  "name": "LB 5-X AC",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "5",
+  "min": 3,
+  "short": 8,
+  "medium": 15,
+  "long": 24,
+  "tonnage": 7,
+  "slots": 4,
+  "shots": 20
+ },
+ {
+  "name": "LB 10-X AC",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 10,
+  "slots": 5,
+  "shots": 10
+ },
+ {
+  "name": "LB 20-X AC",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "20",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 12,
+  "slots": 9,
+  "shots": 5
+ },
+ {
+  "name": "AP Gauss Rifle",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB",
+   "X"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 40
+ },
+ {
+  "name": "Gauss Rifle",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "X"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "15",
+  "min": 2,
+  "short": 7,
+  "medium": 15,
+  "long": 22,
+  "tonnage": 12,
+  "slots": 6,
+  "shots": 8
+ },
+ {
+  "name": "HAG 20",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "C",
+   "DB",
+   "X"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "C5/20",
+  "min": 2,
+  "short": 8,
+  "medium": 16,
+  "long": 24,
+  "tonnage": 10,
+  "slots": 6,
+  "shots": 6
+ },
+ {
+  "name": "HAG 30",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "C",
+   "DB",
+   "X"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "C5/30",
+  "min": 2,
+  "short": 8,
+  "medium": 16,
+  "long": 24,
+  "tonnage": 13,
+  "slots": 8,
+  "shots": 4
+ },
+ {
+  "name": "HAG 40",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "C",
+   "DB",
+   "X"
+  ],
+  "heatRaw": "8",
+  "damageRaw": "C5/40",
+  "min": 2,
+  "short": 8,
+  "medium": 16,
+  "long": 24,
+  "tonnage": 16,
+  "slots": 10,
+  "shots": 3
+ },
+ {
+  "name": "Light Machine Gun",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "1",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 0.25,
+  "slots": 1,
+  "shots": 200
+ },
+ {
+  "name": "Machine Gun",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "2",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.25,
+  "slots": 1,
+  "shots": 200
+ },
+ {
+  "name": "Heavy Machine Gun",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "AI",
+   "DB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": null,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 100
+ },
+ {
+  "name": "ProtoMech AC/2",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 20,
+  "tonnage": 3.5,
+  "slots": 2,
+  "shots": 40
+ },
+ {
+  "name": "ProtoMech AC/4",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "4",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 4.5,
+  "slots": 3,
+  "shots": 20
+ },
+ {
+  "name": "ProtoMech AC/8",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "8",
+  "min": 0,
+  "short": 3,
+  "medium": 7,
+  "long": 10,
+  "tonnage": 5.5,
+  "slots": 4,
+  "shots": 10
+ },
+ {
+  "name": "Rotary AC/2",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R",
+   "S"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "2/Sht, R6",
+  "min": 0,
+  "short": 8,
+  "medium": 17,
+  "long": 25,
+  "tonnage": 8,
+  "slots": 4,
+  "shots": 45
+ },
+ {
+  "name": "Rotary AC/5",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R",
+   "S"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "5/Sht, R6",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 10,
+  "slots": 8,
+  "shots": 20
+ },
+ {
+  "name": "Ultra AC/2",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "2/Sht, R2",
+  "min": 2,
+  "short": 9,
+  "medium": 18,
+  "long": 27,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": 45
+ },
+ {
+  "name": "Ultra AC/5",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "1/Sht",
+  "damageRaw": "5/Sht, R2",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": 20
+ },
+ {
+  "name": "Ultra AC/10",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "3/Sht",
+  "damageRaw": "10/Sht, R2",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 10,
+  "slots": 4,
+  "shots": 10
+ },
+ {
+  "name": "Ultra AC/20",
+  "tech": "Clan",
+  "category": "ballistic",
+  "types": [
+   "DB",
+   "R"
+  ],
+  "heatRaw": "7/Sht",
+  "damageRaw": "20/Sht, R2",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 12,
+  "slots": 8,
+  "shots": 5
+ },
+ {
+  "name": "Chemical Laser, Small",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 60
+ },
+ {
+  "name": "Chemical Laser, Medium",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "5",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": 30
+ },
+ {
+  "name": "Chemical Laser, Large",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "8",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": 10
+ },
+ {
+  "name": "Flamer",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "2**",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Flamer",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2**",
+  "min": 0,
+  "short": 3,
+  "medium": 5,
+  "long": 7,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Heavy Flamer",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "4**",
+  "min": 0,
+  "short": 2,
+  "medium": 3,
+  "long": 4,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": 10
+ },
+ {
+  "name": "ER Micro Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "2",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 4,
+  "tonnage": 0.25,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Small Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "5",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Medium Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "7",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Large Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "12",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 8,
+  "medium": 15,
+  "long": 25,
+  "tonnage": 4,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Heavy Small Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "6",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Heavy Medium Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "7",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Heavy Large Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "18",
+  "damageRaw": "16",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 4,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "Improved Heavy Small Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE",
+   "X"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "6",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Improved Heavy Medium Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE",
+   "X"
+  ],
+  "heatRaw": "7",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Improved Heavy Large Laser",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE",
+   "X"
+  ],
+  "heatRaw": "18",
+  "damageRaw": "16",
+  "min": 0,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 4,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "Plasma Cannon",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "AI",
+   "DE",
+   "H"
+  ],
+  "heatRaw": "7",
+  "damageRaw": "0**",
+  "min": 0,
+  "short": 6,
+  "medium": 12,
+  "long": 18,
+  "tonnage": 3,
+  "slots": 1,
+  "shots": 10
+ },
+ {
+  "name": "ER PPC",
+  "tech": "Clan",
+  "category": "energy",
+  "types": [
+   "DE"
+  ],
+  "heatRaw": "15",
+  "damageRaw": "15",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 23,
+  "tonnage": 6,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "Micro Pulse Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 1,
+  "medium": 2,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Small Pulse Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "3",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Medium Pulse Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "7",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Large Pulse Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "10",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 6,
+  "medium": 14,
+  "long": 20,
+  "tonnage": 6,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "ER Pulse Small Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "AI",
+   "P"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "5",
+  "min": 0,
+  "short": 2,
+  "medium": 4,
+  "long": 6,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ER Pulse Medium Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "7",
+  "min": 0,
+  "short": 5,
+  "medium": 9,
+  "long": 14,
+  "tonnage": 2,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "ER Pulse Large Laser",
+  "tech": "Clan",
+  "category": "pulse",
+  "types": [
+   "P"
+  ],
+  "heatRaw": "13",
+  "damageRaw": "10",
+  "min": 0,
+  "short": 7,
+  "medium": 15,
+  "long": 23,
+  "tonnage": 6,
+  "slots": 3,
+  "shots": null
+ },
+ {
+  "name": "ATM 3",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "2/Msl, C5/3",
+  "min": 4,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 1.5,
+  "slots": 2,
+  "shots": 20
+ },
+ {
+  "name": "ATM 6",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2/Msl, C5/6",
+  "min": 4,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 3.5,
+  "slots": 3,
+  "shots": 10
+ },
+ {
+  "name": "ATM 9",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "2/Msl, C5/9",
+  "min": 4,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 5,
+  "slots": 4,
+  "shots": 7
+ },
+ {
+  "name": "ATM 12",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "8",
+  "damageRaw": "2/Msl, C5/12",
+  "min": 4,
+  "short": 5,
+  "medium": 10,
+  "long": 15,
+  "tonnage": 7,
+  "slots": 5,
+  "shots": 5
+ },
+ {
+  "name": "Narc Missile Beacon",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "M",
+   "S"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": 6
+ },
+ {
+  "name": "LRM 5",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "1/Msl, C5/5",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": 24
+ },
+ {
+  "name": "LRM 10",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 2.5,
+  "slots": 1,
+  "shots": 12
+ },
+ {
+  "name": "LRM 15",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "1/Msl, C5/15",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 3.5,
+  "slots": 2,
+  "shots": 8
+ },
+ {
+  "name": "LRM 20",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 5,
+  "slots": 4,
+  "shots": 6
+ },
+ {
+  "name": "SRM 2",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "2/Msl, C2/2",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 50
+ },
+ {
+  "name": "SRM 4",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "2/Msl, C2/4",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": 25
+ },
+ {
+  "name": "SRM 6",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M",
+   "S"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2/Msl, C2/6",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 1.5,
+  "slots": 1,
+  "shots": 15
+ },
+ {
+  "name": "Streak SRM 2",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "2/Msl, C2/2",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": 50
+ },
+ {
+  "name": "Streak SRM 4",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "3",
+  "damageRaw": "2/Msl, C2/4",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": 25
+ },
+ {
+  "name": "Streak SRM 6",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "2/Msl, C2/6",
+  "min": 0,
+  "short": 4,
+  "medium": 8,
+  "long": 12,
+  "tonnage": 3,
+  "slots": 2,
+  "shots": 15
+ },
+ {
+  "name": "Streak LRM 5",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "2",
+  "damageRaw": "1/Msl, C5/5",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 2,
+  "slots": 1,
+  "shots": 24
+ },
+ {
+  "name": "Streak LRM 10",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "4",
+  "damageRaw": "1/Msl, C5/10",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 5,
+  "slots": 2,
+  "shots": 12
+ },
+ {
+  "name": "Streak LRM 15",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "1/Msl, C5/15",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 7,
+  "slots": 3,
+  "shots": 8
+ },
+ {
+  "name": "Streak LRM 20",
+  "tech": "Clan",
+  "category": "missile",
+  "types": [
+   "C",
+   "M"
+  ],
+  "heatRaw": "6",
+  "damageRaw": "1/Msl, C5/20",
+  "min": 0,
+  "short": 7,
+  "medium": 14,
+  "long": 21,
+  "tonnage": 10,
+  "slots": 5,
+  "shots": 6
+ },
+ {
+  "name": "Arrow IV",
+  "tech": "Clan",
+  "category": "artillery",
+  "types": [],
+  "heatRaw": "10",
+  "damageRaw": "**",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 12,
+  "slots": 12,
+  "shots": 5
+ },
+ {
+  "name": "Active Probe",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 5,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Active Probe, Light",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 3,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Anti-Missile System",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "PB"
+  ],
+  "heatRaw": "1",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": 24
+ },
+ {
+  "name": "Anti-Missile System, Laser",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "PB"
+  ],
+  "heatRaw": "5",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ECM Suite",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 6,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "ECM Suite, Angel",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 6,
+  "tonnage": 2,
+  "slots": 2,
+  "shots": null
+ },
+ {
+  "name": "A-Pod",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "AI",
+   "OS",
+   "PB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "B-Pod",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "OS",
+   "PB"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "**",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": null,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Target Acquisition Gear (TAG)",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": 5,
+  "medium": 9,
+  "long": 15,
+  "tonnage": 1,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "TAG, Light",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": 3,
+  "medium": 6,
+  "long": 9,
+  "tonnage": 0.5,
+  "slots": 1,
+  "shots": null
+ },
+ {
+  "name": "Watchdog CEWS",
+  "tech": "Clan",
+  "category": "special",
+  "types": [
+   "E"
+  ],
+  "heatRaw": "0",
+  "damageRaw": "—",
+  "min": 0,
+  "short": null,
+  "medium": null,
+  "long": 5,
+  "tonnage": 1.5,
+  "slots": 2,
+  "shots": null
+ }
+]

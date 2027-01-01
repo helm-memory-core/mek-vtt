@@ -1,0 +1,5 @@
+<div class="bt-terrain"><div class="grid">{{#each brushes}}<button type="button" data-action="brush" data-brush="{{id}}" class="{{#if on}}active{{/if}}">{{label}}</button>{{/each}}</div>
+{{#if scaled}}<label>Value <input type="range" name="value" min="{{min}}" max="{{max}}" value="{{value}}" step="1"><output>{{value}}</output></label>{{#if hint}}<p class="hint">{{hint}}</p>{{/if}}{{/if}}
+<p class="hint">Click or drag across hexes. Changes save when you let go.</p>
+<label class="chk"><input type="checkbox" name="drawMap" {{#if drawMap}}checked{{/if}}> Draw the whole map (leave off when using your own map art)</label>
+<div class="bt-row"><button type="button" data-action="random">Random terrain</button><button type="button" data-action="wipe">Clear all</button></div></div>
