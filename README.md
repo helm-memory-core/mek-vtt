@@ -2,7 +2,7 @@
 
 An unofficial, fan-made system for Foundry VTT. It is free and non-commercial. Characters are built and rolled with **MechWarrior, 2nd Edition** (cited as MW). 'Mech battles follow the **BattleTech Core Rulebook** CAT37101 (cited as CR). Vehicles, infantry, battle armor, ProtoMechs and fighters follow **Total Warfare** CAT35001 (cited as TW). Where the two disagree, the Core Rulebook wins.
 
-Written for Foundry v13 and later. It has not been run inside Foundry itself: it was tested against a browser stand-in and checked against the v14 type definitions. Try it in a throwaway world first.
+Made for Foundry v14, and should also run on v13. Every Foundry function it uses was checked against the 14.371 type definitions, and the rules and windows were tested in a browser stand-in. It still needs play-testing in Foundry itself, so try it in a throwaway world first.
 
 ## Install
 
