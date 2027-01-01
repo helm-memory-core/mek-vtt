@@ -1,0 +1,10 @@
+<div class="bt-track-mp" aria-label="{{spent}} of {{total}} MP">{{#each pips}}<i class="{{#if used}}used{{/if}} {{#if run}}run{{/if}}"></i>{{/each}}<b>{{left}} MP left</b></div>
+<div class="bt-drive">
+  {{#if faces}}<div class="bt-compass">{{#each faces}}<button type="button" data-action="face" data-dir="{{i}}" class="f{{i}} {{#if on}}active{{/if}}" {{#if disabled}}disabled{{/if}} title="Face {{name}}{{#if cost}} ({{cost}} MP){{/if}}" aria-label="Face {{name}}"><i class="fa-solid fa-caret-up" style="transform:rotate({{deg}}deg)"></i><small>{{#if cost}}{{cost}}{{else}}{{name}}{{/if}}</small></button>{{/each}}<span>Facing</span></div>{{/if}}
+  {{#if ground}}<div class="bt-moves">
+    <button type="button" data-action="step" data-dir="1" {{#unless fwd}}disabled{{/unless}}><i class="fa-solid fa-arrow-up"></i> Forward{{#if fwd}} <b>{{fwd}}</b>{{/if}}</button>
+    {{#if faces}}<div class="bt-pair"><button type="button" data-action="turn" data-dir="-1" {{#unless canTurn}}disabled{{/unless}} aria-label="Turn left"><i class="fa-solid fa-rotate-left"></i> Left</button><button type="button" data-action="turn" data-dir="1" {{#unless canTurn}}disabled{{/unless}} aria-label="Turn right">Right <i class="fa-solid fa-rotate-right"></i></button></div>
+    <button type="button" data-action="step" data-dir="-1" {{#unless rev}}disabled{{/unless}}><i class="fa-solid fa-arrow-down"></i> Back up{{#if rev}} <b>{{rev}}</b>{{/if}}</button>
+    <button type="button" data-action="reverse" class="{{#if reverse}}active{{/if}}" aria-pressed="{{#if reverse}}true{{else}}false{{/if}}">{{#if reverse}}Map clicks: reverse{{else}}Map clicks: forward{{/if}}</button>{{/if}}
+  </div>{{/if}}
+</div>

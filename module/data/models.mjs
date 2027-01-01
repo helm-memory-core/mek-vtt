@@ -35,13 +35,13 @@ const location = () => new f.SchemaField({ armor: int(0, { min: 0 }), armorMax: 
 const slot = () => new f.SchemaField({ name: str("Roll again"), type: str("empty"), uid: str(), hit: bool(), hits: int() });
 export function turnFields() {
   return {
-    turret: int(0, { min: 0, max: 5 }), skid: bool(), erratic: bool(), noFire: str(), tookOff: bool(), fixing: str(), mode: str(""), hexes: int(), dir: int(), tmm: int(), mpSpent: int(), twist: int(0, { min: -1, max: 1 }), flip: bool(), propArm: str("LA"), club: bool(), spotting: str(),
+    turret: int(0, { min: 0, max: 5 }), skid: bool(), erratic: bool(), noFire: str(), tookOff: bool(), backed: bool(), fixing: str(), mode: str(""), hexes: int(), dir: int(), tmm: int(), mpSpent: int(), twist: int(0, { min: -1, max: 1 }), flip: bool(), propArm: str("LA"), club: bool(), spotting: str(),
     declared: new f.ArrayField(new f.ObjectField()), physical: new f.ArrayField(new f.ObjectField()), fired: new f.ArrayField(new f.StringField()),
     charge: new f.ObjectField({ required: true, nullable: true, initial: null }), dfa: new f.ObjectField({ required: true, nullable: true, initial: null }),
     heatMove: int(), heatWeapons: int(), heatOutside: int(), actedMove: bool(), actedWeapon: bool(), actedPhysical: bool()
   };
 }
-export const freshTurn = () => ({ turret: 0, skid: false, erratic: false, noFire: "", tookOff: false, fixing: "", mode: "", hexes: 0, dir: 0, tmm: 0, mpSpent: 0, twist: 0, flip: false, propArm: "LA", club: false, spotting: "", declared: [], physical: [], fired: [], charge: null, dfa: null, heatMove: 0, heatWeapons: 0, heatOutside: 0, actedMove: false, actedWeapon: false, actedPhysical: false });
+export const freshTurn = () => ({ turret: 0, skid: false, erratic: false, noFire: "", tookOff: false, backed: false, fixing: "", mode: "", hexes: 0, dir: 0, tmm: 0, mpSpent: 0, twist: 0, flip: false, propArm: "LA", club: false, spotting: "", declared: [], physical: [], fired: [], charge: null, dfa: null, heatMove: 0, heatWeapons: 0, heatOutside: 0, actedMove: false, actedWeapon: false, actedPhysical: false });
 
 export class MechData extends foundry.abstract.TypeDataModel {
   static defineSchema() {

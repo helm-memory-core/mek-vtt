@@ -10,7 +10,7 @@ import { CharacterWizard } from "./module/apps/wizard.mjs";
 import { importDialog, importMTF, importBLK, unitImage } from "./module/apps/import.mjs";
 import { boardDialog, importBoards, applyBoard } from "./module/apps/board-import.mjs";
 import { MovementPlanner } from "./module/apps/planner.mjs"; import { WeaponAttackApp, PhysicalAttackApp } from "./module/apps/weapons.mjs";
-import { ART, useArt, applyArt, dressCompendiums, dressPause, showSplash, splashReady } from "./module/art.mjs"; import { play, SPEEDS } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
+import { onPreMove, onControl, centre } from "./module/apps/drag.mjs"; import { ART, useArt, applyArt, dressCompendiums, dressPause, showSplash, splashReady } from "./module/art.mjs"; import { play, SPEEDS, quietPopups } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
 
 Hooks.once("init", () => {
   CONFIG.Actor.dataModels = { mechwarrior: models.MechWarriorData, mech: models.MechData, vehicle: models.VehicleData, infantry: models.InfantryData, protomech: models.ProtoData, aero: models.AeroData };
@@ -23,8 +23,11 @@ Hooks.once("init", () => {
   reg("initiativeDie", { name: "Initiative Die (optional rule)", hint: "The side that lost initiative adds +1 for each turn in a row it has lost, up to +6 (Core Rulebook p. 39).", type: Boolean, default: false });
   reg("artFacesDown", { name: "'Mech token art faces down", hint: "Turn on if your token images point toward the bottom edge. The bundled tokens point up.", type: Boolean, default: false });
   reg("showTerrain", { name: "Tint terrain over map art", hint: "When a scene uses your own map image, still tint hexes that have terrain set.", type: Boolean, default: true, onChange: () => drawTerrain() });
-  reg("attackDisplay", { name: "Show results on the map", hint: "Plays each attack, roll and damage result beside the unit it affects. Each player chooses their own speed. The next phase waits for the gamemaster's screen.", scope: "client", type: String, choices: SPEEDS, default: "normal" });
+  reg("attackDisplay", { name: "Show results on the map", hint: "Plays each attack, roll and damage result beside the unit it affects. Each player chooses their own speed. The next phase waits for the gamemaster's screen.", scope: "client", type: String, choices: SPEEDS, default: "normal", onChange: () => quietPopups() });
+  reg("limitMoves", { name: "Limit token movement in battle", hint: "Dragging a unit opens its movement window, which enforces MP, turning and phases. Turn off to drag tokens freely.", type: Boolean, default: true });
+  reg("autoPlanner", { name: "Open movement when selecting a unit", hint: "In the Movement phase, selecting a unit that has yet to move opens its movement window.", scope: "client", type: Boolean, default: true });
   reg("titleScreen", { name: "Show the title screen", hint: "Covers the screen with a picture while the world loads. Each player chooses for themselves.", scope: "client", type: Boolean, default: true });
+  foundry.applications.handlebars.loadTemplates([`systems/${ID}/templates/maneuver.hbs`]);
   game.battletech = { rules, art: ART, useArt, BattleConsole, TerrainPainter, CharacterWizard, MovementPlanner, WeaponAttackApp, PhysicalAttackApp, UnitPlanner, FlightPlanner, AirAttackApp, importDialog, importMTF, importBLK, boardDialog, importBoards, applyBoard, createMapsheet, currentBattle, startBattle, advance, load: loadActor };
 });
 Hooks.once("setup", () => { applyArt(); showSplash(); const n = CONFIG.Actor.documentClass; n.prototype.getRollData ??= function () { return this.system; }; });
@@ -37,13 +40,17 @@ Hooks.on("preCreateActor", (actor, data) => {
 });
 Hooks.on("preCreateToken", doc => { if (UNIT_TYPES.includes(doc.actor?.type) && doc.actor.type !== "infantry") doc.updateSource({ rotation: tokenRotation(doc.actor.system.facing) }); });
 
+const renderTracker = foundry.utils.debounce(() => ui.combat?.render(), 150);
 const mechDoc = a => UNIT_TYPES.includes(a?.type);
+Hooks.on("preMoveToken", onPreMove); Hooks.on("controlToken", onControl);
+Hooks.on("canvasReady", () => { if (game.user === game.users.activeGM) for (const t of mechTokens()) centre(t); });
+Hooks.on("createToken", doc => { if (game.user === game.users.activeGM && doc.parent?.id === canvas.scene?.id) centre(doc); });
 Hooks.on("canvasReady", () => { drawTerrain(); refreshTokens(); BattleConsole.refresh(); });
 Hooks.on("canvasTearDown", () => { stopPicking(); clearPlan(); });
 Hooks.on("updateScene", (s, ch) => { if (s.id === canvas.scene?.id && ch.flags?.[ID]) drawTerrain(); });
 Hooks.on("refreshToken", t => drawToken(t));
 Hooks.on("updateActor", (a, ch) => {
-  if (!mechDoc(a)) return; for (const t of a.getActiveTokens()) drawToken(t); BattleConsole.refresh(); if (ch.system?.turn?.declared && game.combats?.viewed) ui.combat?.render();
+  if (!mechDoc(a)) return; for (const t of a.getActiveTokens()) drawToken(t); BattleConsole.refresh(); if (ch.system?.turn?.declared && game.combats?.viewed) renderTracker();
   // Keep the picture pointing the way the 'Mech faces when the sheet changes it.
   if (ch.system?.facing !== undefined && a.type !== "infantry" && game.user === game.users.activeGM) for (const t of a.getActiveTokens(false, true)) { const r = tokenRotation(a.system.facing); if (t.rotation !== r) t.update({ rotation: r }); }
 });
@@ -70,4 +77,4 @@ Hooks.on("renderChatMessageHTML", (_m, html) => {
   html.querySelectorAll(".bt-edge").forEach(b => b.addEventListener("click", () => MechWarriorSheet.rerollEdge(b)));
   html.querySelectorAll(".bt-apply").forEach(b => b.addEventListener("click", async () => { const list = [...game.user.targets].map(t => t.actor).filter(a => a?.type === "mechwarrior" && a.isOwner); if (!list.length) return ui.notifications.warn("Target a MechWarrior token you can edit first."); b.disabled = true; for (const a of list) await applyPersonalDamage(a, Number(b.dataset.d), b.dataset.l, !!b.dataset.b); }));
 });
-Hooks.once("ready", () => { splashReady(); if (game.user.isGM && mechTokens().length && currentBattle()) BattleConsole.open(); });
+Hooks.once("ready", () => { quietPopups(); splashReady(); if (game.user.isGM && mechTokens().length && currentBattle()) BattleConsole.open(); });

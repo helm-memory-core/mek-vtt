@@ -1,5 +1,5 @@
 /** Canvas drawing: terrain under tokens, movement dice and facing on tokens, planning highlights, and hex clicks. */
-import { UNIT_TYPES, ID, readTerrain, getMap, verticesOf, centerOf, hexAt, isHexScene, hexLabel, mapSize, toRelative } from "./field.mjs";
+import { tokenRotation, UNIT_TYPES, ID, readTerrain, getMap, verticesOf, centerOf, hexAt, isHexScene, hexLabel, mapSize, toRelative } from "./field.mjs";
 import { fromKey, key } from "../rules/hex.mjs";
 
 const PAL = { sky: { low: 0x86a9c4, space: 0x1b2230 }, ground: [0x8f9a66, 0xa39a68, 0xb39b6b, 0xbf9f74, 0xcaa986, 0xd6b79b], pit: 0x6d6a4a, water: [0x7fb0bf, 0x4f8fae, 0x2f6d93, 0x1f4f74], woods: [0, 0x4e7a3a, 0x2c5528], rough: 0x7a6a52, road: 0x9a9a98, building: 0x6a7078 };
@@ -46,7 +46,7 @@ export function drawToken(token) {
   const w = token.w, h = token.h, R = Math.min(w, h) / 2, a = sys.facing * Math.PI / 3, g = new PIXI.Graphics(), dir = (d, ang) => [w / 2 + Math.sin(ang) * d, h / 2 - Math.cos(ang) * d];
   const kind = doc.actor.type, riding = sys.status.carriedBy || sys.status.swarming; token.alpha = riding || sys.flight?.offmap ? 0.35 : 1;
   if (!sys.status.destroyed) {
-    if (kind !== "infantry") g.lineStyle(2, 0x10151a, 1).beginFill(0xffc93c, 1).drawPolygon([...dir(R * 1.08, a), ...dir(R * 0.84, a - 0.2), ...dir(R * 0.84, a + 0.2)]).endFill();
+    if (kind !== "infantry") g.lineStyle(Math.max(2, R * 0.05), 0x10151a, 1).beginFill(0xffc93c, 1).drawPolygon([...dir(R * 1.02, a), ...dir(R * 0.76, a - 0.3), ...dir(R * 0.76, a + 0.3)]).endFill();
     if (kind === "vehicle" && sys.loc.TU.isMax > 0) { const q = sys.dmg.turretJam || sys.dmg.turretLock ? sys.dmg.lockedAt : sys.turn.turret; if (q) { const t = a + q * Math.PI / 3; g.beginFill(0x54c7ec, 1).drawPolygon([...dir(R * 1.02, t), ...dir(R * 0.86, t - 0.13), ...dir(R * 0.86, t + 0.13)]).endFill(); } }
     if (sys.turn.twist) { const t = a + sys.turn.twist * Math.PI / 3; g.beginFill(0x54c7ec, 1).drawPolygon([...dir(R * 1.02, t), ...dir(R * 0.86, t - 0.13), ...dir(R * 0.86, t + 0.13)]).endFill(); }
     box.addChild(g);
@@ -62,11 +62,14 @@ export const centerOfToken = doc => doc.getCenterPoint?.() ?? doc.object.center;
 export const refreshTokens = () => { for (const t of canvas.tokens?.placeables ?? []) drawToken(t); };
 
 /** Replace the planning overlay. fills: [{hex,color,alpha,label}], arrows: [{hex,facing,color}], line: [hex...] */
-export function drawPlan({ fills = [], arrows = [], line = [] } = {}) {
+export function drawPlan({ fills = [], arrows = [], line = [], ghost = null } = {}) {
   clearPlan(); plan = new PIXI.Container(); plan.eventMode = "none"; const g = new PIXI.Graphics(), size = canvas.grid.sizeY; plan.addChild(g);
   for (const f of fills) { g.lineStyle(1.5, f.color, 0.9).beginFill(f.color, f.alpha ?? 0.22).drawPolygon(poly(f.hex)).endFill(); if (f.label !== undefined) { const c = centerOf(f.hex), n = text(String(f.label), size * 0.2, 0xffffff); n.position.set(c.x, c.y); plan.addChild(n); } }
   if (line.length > 1) { g.lineStyle(size * 0.05, 0xffc93c, 0.95); line.forEach((h, i) => { const c = centerOf(h); i ? g.lineTo(c.x, c.y) : g.moveTo(c.x, c.y); }); g.lineStyle(0); }
-  for (const a of arrows) { const c = centerOf(a.hex), t = a.facing * Math.PI / 3, p = (d, x) => [c.x + Math.sin(x) * d, c.y - Math.cos(x) * d]; g.lineStyle(2, 0x10151a, 1).beginFill(a.color ?? 0xffc93c, 1).drawPolygon([...p(size * 0.42, t), ...p(size * 0.24, t - 0.75), ...p(size * 0.12, t), ...p(size * 0.24, t + 0.75)]).endFill(); }
+  // A faded copy of the unit where the plan ends, turned the way it will face.
+  if (ghost) { const tex = ghost.doc.object?.texture ?? PIXI.Texture.from(foundry.utils.getRoute?.(ghost.doc.texture.src) ?? ghost.doc.texture.src), c = centerOf(ghost.hex), sp = new PIXI.Sprite(tex), fit = () => { if (!sp.destroyed && tex.width > 1) sp.scale.set(size / Math.max(tex.width, tex.height)); }; sp.anchor.set(0.5); sp.position.set(c.x, c.y); sp.alpha = 0.7; sp.angle = ghost.facing === null ? 0 : tokenRotation(ghost.facing); fit(); tex.baseTexture?.once?.("loaded", fit); plan.addChild(sp); }
+  const tips = new PIXI.Graphics(); plan.addChild(tips);
+  for (const a of arrows) { const c = centerOf(a.hex), t = a.facing * Math.PI / 3, R = size / 2, p = (d, x) => [c.x + Math.sin(x) * d, c.y - Math.cos(x) * d]; tips.lineStyle(Math.max(2, R * 0.05), 0x10151a, 1).beginFill(a.color ?? 0xffc93c, 1).drawPolygon([...p(R * 1.02, t), ...p(R * 0.72, t - 0.36), ...p(R * 0.72, t + 0.36)]).endFill(); }
   canvas.interface.addChild(plan);
 }
 export function clearPlan() { if (plan && !plan.destroyed) plan.destroy({ children: true }); plan = null; }

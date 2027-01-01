@@ -46,12 +46,14 @@ export const SIDE_NAMES = { friendly: "Friendly", hostile: "Hostile" };
 export function tokenAt(hex, except = null) { return mechTokens().sort((a, b) => (b.actor.type === "mech") - (a.actor.type === "mech")).find(t => t.actor.type !== "aero" && !t.actor.system.status.carriedBy && !t.actor.system.status.swarming && t.id !== except && !t.actor.system.status.destroyed && same(tokenHex(t), hex)) ?? null; }
 /** Units riding on or swarming this one. */
 export const riderTokens = (doc, scene = canvas.scene) => mechTokens(scene).filter(t => !t.actor.system.status.destroyed && (t.actor.system.status.carriedBy === doc.id || t.actor.system.status.swarming === doc.id));
+/** Where a token of any size has to sit for its middle to be the middle of a hex. */
+function topLeftFor(doc, h) { const at = centerOf(h), now = doc.getCenterPoint(), s = doc._source ?? doc; return { x: Math.round(s.x + at.x - now.x), y: Math.round(s.y + at.y - now.y) }; }
 export async function moveToken(doc, hexes, facing) {
-  const pts = hexes.map(h => { const p = canvas.grid.getTopLeftPoint({ i: h.row, j: h.col }); return { x: Math.round(p.x), y: Math.round(p.y) }; });
+  const pts = hexes.map(h => topLeftFor(doc, h));
   const opts = { autoRotate: false, showRuler: false, constrainOptions: { ignoreWalls: true, ignoreCost: true } };
   if (pts.length) await doc.move(pts, opts);
   if (facing !== undefined && facing !== null) await doc.update({ rotation: tokenRotation(facing) });
-  if (pts.length) for (const r of riderTokens(doc)) if (r.isOwner !== false) await r.move([pts[pts.length - 1]], opts);
+  if (pts.length) for (const r of riderTokens(doc)) if (r.isOwner !== false) await r.move([topLeftFor(r, hexes.at(-1))], opts);
 }
 export const tokenRotation = facing => (facing * 60 + (game.settings.get(ID, "artFacesDown") ? 180 : 0)) % 360;
 

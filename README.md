@@ -22,7 +22,7 @@ To install by hand, clone this repository into `Data/systems/mek-vtt` and restar
 2. **Get units.** Drag some from the compendiums onto the map (*'Mechs*, *Vehicles*, *Infantry and Battle Armor*, *ProtoMechs*, *Aerospace and Conventional Fighters*). *Import units* in the Actors tab loads MegaMek `.mtf` and `.blk` files.
 3. **Set sides.** Token disposition decides the side: Friendly or Hostile.
 4. **Open the Battle console** (Token controls) and start the battle. The console walks through the phases and shows who acts next.
-   - *Movement:* choose Walk, Run or Jump, then click a hex. Numbers show the MP cost. Click an enemy's hex to charge, or jump onto it for death from above.
+   - *Movement:* select a unit, then click a hex or drag the token there. Pale hexes are a walk, amber hexes need a run, and the numbers show the MP cost. A move that goes past walking MP becomes a run by itself, with its heat and to-hit changes. Set the facing with the six-way dial, turn or step one hex at a time, or back up to keep facing the enemy. Turning costs 1 MP a hexside, and backing up is limited to walking MP. Nothing moves until you press *Move*. Click an enemy's hex to charge, or jump onto it for death from above.
    - *Ranged attack:* tick weapons, choose targets, declare. Nothing is rolled until every side has declared, and then all fire resolves together.
    - *Physical attack:* the list shows only legal attacks, with target numbers.
    - *Heat and End:* rolled for you.
@@ -34,11 +34,13 @@ Players need Owner permission on a unit to give it orders. The gamemaster advanc
 
 The Battle console and Foundry's own combat tracker drive the same battle. In the tracker, the button under the header names the next step: *Roll initiative*, *Resolve ranged attacks* and so on. Foundry's roll and next-turn buttons do the same thing. An encounter you created in the tracker becomes a battle the first time you press one. If attacks are already declared, it resolves them at once.
 
-**Results on the map.** When a phase resolves, every player sees each attack play out: a line from attacker to target, the number needed, the roll, then damage, criticals and falls beside the unit that takes them. Press *Skip* to jump to the end. Each player can change the speed or turn it off in *Configure Settings > Show results on the map*. The full log is always in chat.
+**Dragging tokens.** During a battle, dragging a unit plans a move instead of placing it, so MP and turning always count. Units can still be placed freely before the first initiative roll. To move tokens by hand at any time, turn off *Limit token movement in battle* in the system settings.
+
+**Results on the map.** When a phase resolves, every player sees each attack play out: a line from attacker to target, the number needed, the roll, then damage, criticals and falls in a box that floats beside the unit that takes them. Press *Skip* to jump to the end. Each player can change the speed or turn it off in *Configure Settings > Show results on the map*. The full log is always in chat.
 
 ## Vehicles, infantry, ProtoMechs and fighters
 
-**Vehicles.** Choose Cruise or Flank and click a hex. A VTOL has to climb before it can move, and *Climb* and *Descend* cost MP. WiGE vehicles have *Take off*. Set the turret facing in the fire window. Motive damage, stunned crews, jammed turrets and driving rolls are applied for you. To ram, wait until the target has moved, move next to it and use *Ram*.
+**Vehicles.** Click a hex or drag the token. Past cruising MP it goes to flank speed by itself. A VTOL has to climb before it can move, and *Climb* and *Descend* cost MP. WiGE vehicles have *Take off*. Set the turret facing in the fire window. Motive damage, stunned crews, jammed turrets and driving rolls are applied for you. To ram, wait until the target has moved, move next to it and use *Ram*.
 
 **Transport.** The infantry has to start the turn in the carrier's hex. Finish the carrier's move first (use *Stand still*), then open the infantry's Move window and choose *Board* or *Ride on*. They travel together from the next turn. To get off, move the carrier and then press *Dismount* in the console. The carrier's infantry space is on its Design tab. The small Armored Personnel Carriers hold one ton, too little for a full platoon.
 

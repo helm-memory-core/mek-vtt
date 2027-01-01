@@ -26,9 +26,9 @@ export function stepCost(map, m, from, to, { back = false, mode = "walk" } = {})
 }
 /**
  * Dijkstra over (hex, facing). `blocked(hex)` -> "enemy" (cannot enter) | "friend" (cannot stop) | null.
- * Returns Map stateKey -> { hex, facing, cost, prev, step, hexes, dir }.
+ * `dirs`: 1 forward, -1 backward. Returns Map stateKey -> { hex, facing, cost, prev, step, hexes, dir }.
  */
-export function reachable(map, m, start, budget, { mode = "walk", blocked = () => null, first = true, step = null, turn = 1, minimumAny = false } = {}) {
+export function reachable(map, m, start, budget, { mode = "walk", blocked = () => null, first = true, step = null, turn = 1, minimumAny = false, dirs = null } = {}) {
   const S = (h, f) => `${key(h)}|${f}`, best = new Map(), open = [];
   const s0 = { hex: start.hex, facing: start.facing, cost: 0, prev: null, step: null, hexes: start.hexes || 0, dir: start.dir || 0 };
   best.set(S(s0.hex, s0.facing), s0); open.push(s0);
@@ -43,7 +43,7 @@ export function reachable(map, m, start, budget, { mode = "walk", blocked = () =
     if (c.prev && c.hexes > (start.hexes || 0) && blocked(c.hex) === "stop") continue; // Entering an enemy's hex ends the move (TW 57).
     if (c.cost + turn <= budget) for (const d of [-1, 1]) { const f = (c.facing + d + 6) % 6; push({ hex: c.hex, facing: f, cost: c.cost + turn, prev: c, step: { type: "turn", facing: f, cost: turn, psr: [] }, hexes: c.hexes, dir: c.dir }); }
     if (!step && gyroDestroyed(m)) continue;
-    for (const dir of mode === "walk" ? [1, -1] : [1]) {
+    for (const dir of dirs ?? (mode === "walk" ? [1, -1] : [1])) {
       const to = neighbor(c.hex, dir === 1 ? c.facing : c.facing + 3), st = (step ?? stepCost)(map, m, c.hex, to, { back: dir === -1, mode });
       if (!st || ["enemy", "enter"].includes(blocked(to))) continue;
       // Minimum movement: one hex straight ahead for a full turn's running (CR 49).

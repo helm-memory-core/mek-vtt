@@ -2,15 +2,18 @@
   {{#if immobile}}<p class="bt-warn">This 'Mech is immobile.</p>{{/if}}
   <div class="bt-modes">{{#each modes}}<button type="button" data-action="mode" data-mode="{{id}}" class="mode-{{id}} {{#if active}}active{{/if}}" {{#if disabled}}disabled{{/if}}><span>{{label}}</span><b>{{mp}}</b></button>{{/each}}</div>
   {{#if mode}}
-  <div class="bt-meter"><span>MP</span><b>{{spent}}{{#if used}} (+{{used}} used){{/if}} / {{total}}</b><span>Hexes</span><b>{{hexes}}</b><span>Target mod</span><b>+{{tmm}}</b><span>Your aim</span><b>+{{amm}}</b><span>Heat</span><b>{{heat}}</b><span>Hex</span><b>{{where}}</b></div>
-  <div class="bt-row"><button type="button" data-action="turn" data-dir="-1" {{#unless canTurn}}disabled{{/unless}} aria-label="Turn left"><i class="fa-solid fa-rotate-left"></i> Left</button><button type="button" data-action="undo" {{#unless hasPlan}}disabled{{/unless}}>Clear path</button><button type="button" data-action="turn" data-dir="1" {{#unless canTurn}}disabled{{/unless}} aria-label="Turn right">Right <i class="fa-solid fa-rotate-right"></i></button></div>
+  <div class="bt-meter"><span>Moving as</span><b>{{#if running}}Run{{else if walking}}Walk{{else}}Jump{{/if}}</b><span>Hexes</span><b>{{hexes}}</b><span>Target mod</span><b>+{{tmm}}</b><span>Your aim</span><b>+{{amm}}</b><span>Heat</span><b>{{heat}}</b><span>Hex</span><b>{{where}}</b></div>
+  {{> "systems/mek-vtt/templates/maneuver.hbs"}}
+  {{#if running}}<p class="bt-run">Running: +2 to hit for its attacks, {{heat}} heat.</p>{{/if}}{{#if backed}}<p class="hint">Going backward keeps it to walking MP.</p>{{/if}}
+  <div class="bt-row"><button type="button" data-action="back" {{#unless hasPlan}}disabled{{/unless}}>Undo last</button><button type="button" data-action="undo" {{#unless hasPlan}}disabled{{/unless}}>Clear path</button></div>
   {{#if freeTurn}}<p class="hint">Just stood up: turning is free until you move.</p>{{/if}}
   {{#if rolls.length}}<p class="bt-warn"><b>Piloting rolls:</b> {{#each rolls}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
   {{#if dfa}}<p class="bt-warn">Death from above against {{dfa}}.</p>{{/if}}
   {{#if leap}}<button type="button" data-action="leap">Death from above on {{leap}}</button>{{/if}}{{#if leaping}}<button type="button" data-action="leap" class="active">Land beside it instead</button>{{/if}}
   {{#if charge}}<button type="button" data-action="charge" class="{{#if chargeOn}}active{{/if}}">{{#if chargeOn}}Charging {{charge}} (click to cancel){{else}}Charge {{charge}}{{/if}}</button>{{/if}}
-  {{else}}<p class="hint">Choose how this 'Mech moves, then click hexes on the map. Click several in turn to shape the path.</p>{{/if}}
+  {{else}}<p class="hint">Choose how this 'Mech moves.</p>{{/if}}
   <div class="bt-row">{{#if prone}}<button type="button" data-action="stand" {{#unless canStand}}disabled{{/unless}}>Stand up (2 MP)</button>{{else}}<button type="button" data-action="prone" {{#unless canProne}}disabled{{/unless}}>Drop prone (1 MP)</button>{{/if}}
   {{#if locked}}<button type="button" data-action="finish">End move here</button>{{else}}<button type="button" data-action="still">Stand still</button>{{/if}}</div>
   <button type="button" class="bt-primary" data-action="confirm" {{#unless hasPlan}}disabled{{/unless}}>Move</button>
+  {{#if mode}}<p class="hint">Click a hex or drag the token to plan. Shift-click a hex to face it.</p>{{/if}}
 </div>
