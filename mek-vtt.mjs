@@ -10,7 +10,7 @@ import { CharacterWizard } from "./module/apps/wizard.mjs";
 import { importDialog, importMTF, importBLK, unitImage } from "./module/apps/import.mjs";
 import { boardDialog, importBoards, applyBoard } from "./module/apps/board-import.mjs";
 import { MovementPlanner } from "./module/apps/planner.mjs"; import { WeaponAttackApp, PhysicalAttackApp } from "./module/apps/weapons.mjs";
-import { play, SPEEDS } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
+import { ART, useArt, applyArt, dressCompendiums, dressPause, showSplash, splashReady } from "./module/art.mjs"; import { play, SPEEDS } from "./module/documents/fx.mjs"; import * as rules from "./module/rules/index.mjs";
 
 Hooks.once("init", () => {
   CONFIG.Actor.dataModels = { mechwarrior: models.MechWarriorData, mech: models.MechData, vehicle: models.VehicleData, infantry: models.InfantryData, protomech: models.ProtoData, aero: models.AeroData };
@@ -24,9 +24,10 @@ Hooks.once("init", () => {
   reg("artFacesDown", { name: "'Mech token art faces down", hint: "Turn on if your token images point toward the bottom edge. The bundled tokens point up.", type: Boolean, default: false });
   reg("showTerrain", { name: "Tint terrain over map art", hint: "When a scene uses your own map image, still tint hexes that have terrain set.", type: Boolean, default: true, onChange: () => drawTerrain() });
   reg("attackDisplay", { name: "Show results on the map", hint: "Plays each attack, roll and damage result beside the unit it affects. Each player chooses their own speed. The next phase waits for the gamemaster's screen.", scope: "client", type: String, choices: SPEEDS, default: "normal" });
-  game.battletech = { rules, BattleConsole, TerrainPainter, CharacterWizard, MovementPlanner, WeaponAttackApp, PhysicalAttackApp, UnitPlanner, FlightPlanner, AirAttackApp, importDialog, importMTF, importBLK, boardDialog, importBoards, applyBoard, createMapsheet, currentBattle, startBattle, advance, load: loadActor };
+  reg("titleScreen", { name: "Show the title screen", hint: "Covers the screen with a picture while the world loads. Each player chooses for themselves.", scope: "client", type: Boolean, default: true });
+  game.battletech = { rules, art: ART, useArt, BattleConsole, TerrainPainter, CharacterWizard, MovementPlanner, WeaponAttackApp, PhysicalAttackApp, UnitPlanner, FlightPlanner, AirAttackApp, importDialog, importMTF, importBLK, boardDialog, importBoards, applyBoard, createMapsheet, currentBattle, startBattle, advance, load: loadActor };
 });
-Hooks.once("setup", () => { const n = CONFIG.Actor.documentClass; n.prototype.getRollData ??= function () { return this.system; }; });
+Hooks.once("setup", () => { applyArt(); showSplash(); const n = CONFIG.Actor.documentClass; n.prototype.getRollData ??= function () { return this.system; }; });
 
 /** New actors start with usable tokens and art. */
 Hooks.on("preCreateActor", (actor, data) => {
@@ -54,6 +55,7 @@ Hooks.on("getSceneControlButtons", controls => {
   add("btConsole", "Battle console", "fa-solid fa-robot", () => BattleConsole.open()); add("btTerrain", "Terrain painter", "fa-solid fa-mountain", () => TerrainPainter.open(), true); add("btMapsheet", "New mapsheet", "fa-solid fa-map", () => newMapsheetDialog(), true); add("btBoard", "Import MegaMek map", "fa-solid fa-file-import", () => boardDialog(), true);
 });
 Hooks.on("createChatMessage", m => { const fx = m.getFlag(ID, "fx"); if (fx) play(fx); });
+Hooks.on("renderCompendiumDirectory", dressCompendiums); Hooks.on("renderGamePause", dressPause);
 Hooks.on("renderCombatTracker", decorateTracker);
 Hooks.on("renderActorDirectory", (_app, html) => {
   const el = html instanceof HTMLElement ? html : html[0], head = el.querySelector(".directory-header .header-actions, .header-actions"); if (!head || el.querySelector(".bt-dir")) return;
@@ -68,4 +70,4 @@ Hooks.on("renderChatMessageHTML", (_m, html) => {
   html.querySelectorAll(".bt-edge").forEach(b => b.addEventListener("click", () => MechWarriorSheet.rerollEdge(b)));
   html.querySelectorAll(".bt-apply").forEach(b => b.addEventListener("click", async () => { const list = [...game.user.targets].map(t => t.actor).filter(a => a?.type === "mechwarrior" && a.isOwner); if (!list.length) return ui.notifications.warn("Target a MechWarrior token you can edit first."); b.disabled = true; for (const a of list) await applyPersonalDamage(a, Number(b.dataset.d), b.dataset.l, !!b.dataset.b); }));
 });
-Hooks.once("ready", () => { if (game.user.isGM && mechTokens().length && currentBattle()) BattleConsole.open(); });
+Hooks.once("ready", () => { splashReady(); if (game.user.isGM && mechTokens().length && currentBattle()) BattleConsole.open(); });

@@ -110,6 +110,23 @@ ProtoMech structure and fighter structural integrity come from TechManual formul
 
 `game.battletech` exposes the rules and windows to macros.
 
+## Artwork
+
+The title screen, banners and default world background were made for this project. Turn the title screen off for yourself in *Configure Settings > Show the title screen*.
+
+To use your own pictures, make a small module and call this during `init`. Anything you leave out keeps its current picture.
+
+```js
+Hooks.once("init", () => game.battletech.useArt({
+  splash: ["modules/my-art/one.webp", "modules/my-art/two.webp"], // one is picked at random
+  sheets: { mech: "modules/my-art/mech.webp" },                   // also mechwarrior, vehicle, infantry, protomech, aero
+  packs: { mechs: "modules/my-art/mechs.webp" },                  // by compendium name
+  console: "…", wizard: "…", pause: "…"
+}));
+```
+
+Banners look best at about 4 to 1, such as 1200 x 290. The join page background is set per world, in *Edit World*.
+
 ## License
 
 Like MegaMek, the code is under GPLv3 and the data and assets are under CC BY-NC-SA 4.0. Mek VTT is not affiliated with, endorsed by, or licensed by Microsoft, Topps, Catalyst Game Labs or the MegaMek Team. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
